@@ -1,0 +1,654 @@
+/**
+ * Storefront styles. Colours and sizes come from CSS variables printed from
+ * the settings (Assets::get_inline_css()).
+ */
+
+@use "controls" as *;
+
+// Own style: reset what themes put on every <button>, in every state. Theme
+// style mode keeps the theme's .button look, so it is left out.
+:root button.kiwl-button:not(.kiwl-button--theme) {
+
+	@include kiwl-reset;
+	@include kiwl-states(
+		var(--kiwl-bg, transparent),
+		var(--kiwl-text, inherit),
+		var(--kiwl-border, transparent),
+		var(--kiwl-bg-h, var(--kiwl-bg, transparent)),
+		var(--kiwl-text-h, var(--kiwl-text, inherit)),
+		var(--kiwl-border-h, var(--kiwl-border, transparent))
+	);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	padding: 0;
+	border-width: 0;
+	border-radius: var(--kiwl-radius, 4px);
+	font-size: var(--kiwl-font-size, inherit);
+	font-weight: inherit;
+	line-height: 1.3;
+	text-align: start;
+	cursor: pointer;
+	transition:
+		color 0.15s ease,
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		opacity 0.15s ease;
+
+	&.has-box {
+		padding: 0.55em 1em;
+		border-width: var(--kiwl-border-w, 0);
+	}
+
+	&:focus-visible {
+		outline-color: var(--kiwl-icon, currentcolor);
+	}
+}
+
+// Theme style: the theme's .button class draws the box.
+// We only lay out the icon.
+button.kiwl-button--theme {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+}
+
+.kiwl-button__icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	color: var(--kiwl-icon, currentcolor);
+	transition: color 0.15s ease, transform 0.2s ease;
+
+	.kiwl-icon {
+		display: block;
+		width: var(--kiwl-icon-size, 18px);
+		height: var(--kiwl-icon-size, 18px);
+	}
+
+	// Shortcode icons: Dashicons, icon fonts, image masks and inline SVG.
+	.kiwl-icon-font {
+		display: block;
+		width: var(--kiwl-icon-size, 18px);
+		height: var(--kiwl-icon-size, 18px);
+		font-size: var(--kiwl-icon-size, 18px);
+		line-height: 1;
+		text-align: center;
+
+		&::before {
+			line-height: 1;
+		}
+	}
+
+	.kiwl-icon-img {
+		display: block;
+		width: var(--kiwl-icon-size, 18px);
+		height: var(--kiwl-icon-size, 18px);
+		object-fit: contain;
+	}
+
+	.kiwl-icon-mask {
+		display: block;
+		width: var(--kiwl-icon-size, 18px);
+		height: var(--kiwl-icon-size, 18px);
+		background-color: currentcolor;
+		mask: var(--kiwl-mask) center / contain no-repeat;
+	}
+
+	> svg:not(.kiwl-icon) {
+		display: block;
+		width: var(--kiwl-icon-size, 18px);
+		height: var(--kiwl-icon-size, 18px);
+	}
+
+	.kiwl-button:hover &,
+	.kiwl-button:focus-visible & {
+		color: var(--kiwl-icon-h, var(--kiwl-icon, currentcolor));
+	}
+}
+
+// Saved: fill the icon.
+.kiwl-button.is-added .kiwl-fill {
+	fill: currentcolor;
+}
+
+.kiwl-button.is-added .kiwl-button__icon {
+	animation: kiwl-pop 0.3s ease;
+}
+
+:root .kiwl-button.kiwl-button.is-loading {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+:root .kiwl-button.kiwl-button[aria-disabled="true"] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+// Placement on the product page.
+.summary > .kiwl-button,
+.entry-summary > .kiwl-button {
+	margin: 0.5em 0 1em;
+}
+
+form.cart .kiwl-button {
+	margin-inline: 0.75em;
+	vertical-align: middle;
+}
+
+// Placement in the shop grid.
+.products .product > .kiwl-button {
+	margin-top: 0.5em;
+}
+
+// Before / after Add to cart: own line, space towards the cart button.
+.kiwl-loop-placement {
+	margin: 0.5em 0;
+
+	&.is-before {
+		margin-bottom: 0.75em;
+	}
+
+	&.is-after {
+		margin-top: 0.75em;
+	}
+}
+
+.products .product:has(> .kiwl-overlay),
+.wc-block-product:has(> .kiwl-overlay) {
+	position: relative;
+}
+
+.kiwl-overlay {
+	position: absolute;
+	z-index: 3;
+	top: 0.6em;
+	inset-inline-end: 0.6em;
+
+	&.is-left {
+		inset-inline-start: 0.6em;
+		inset-inline-end: auto;
+	}
+}
+
+// Image overlay: a white circle in both style modes.
+:root .kiwl-overlay button.kiwl-button {
+
+	@include kiwl-reset;
+	@include kiwl-states(#fff, var(--kiwl-text, #1e1e1e), transparent, #fff, var(--kiwl-text-h, var(--kiwl-text, #1e1e1e)), transparent);
+	justify-content: center;
+	width: 2.25em;
+	height: 2.25em;
+	padding: 0;
+	border-width: 0;
+	border-radius: 50%;
+	font-size: 16px;
+	line-height: 1;
+
+	&,
+	&:hover,
+	&:focus,
+	&:active {
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+	}
+}
+
+// Status message.
+.kiwl-notice {
+	position: fixed;
+	z-index: 99999;
+	bottom: 1.5em;
+	left: 50%;
+	max-width: calc(100% - 2em);
+	padding: 0.75em 1.25em;
+	border-radius: 6px;
+	background: #1e1e1e;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+	color: #fff;
+	font-size: 15px;
+	line-height: 1.4;
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(-50%, 1em);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+
+	&.is-visible {
+		opacity: 1;
+		pointer-events: auto;
+		transform: translate(-50%, 0);
+	}
+
+	a {
+		margin-inline-start: 0.5em;
+		color: inherit;
+		font-weight: 600;
+		text-decoration: underline;
+	}
+}
+
+@keyframes kiwl-pop {
+
+	50% {
+		transform: scale(1.25);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.kiwl-button,
+	.kiwl-button__icon,
+	.kiwl-notice {
+		transition: none;
+		animation: none !important;
+	}
+}
+
+// Wishlist table. Our own neutral look, so it reads the same in every theme;
+// below 768px the rows stack as cards with the column name as a label.
+.kiwl-wishlist,
+.kiwl-pp {
+
+	@include kiwl-lines;
+}
+
+.kiwl-wishlist {
+	container: kiwl-wishlist / inline-size;
+	margin-bottom: 2em;
+
+	[hidden] {
+		display: none !important;
+	}
+}
+
+.kiwl-wishlist__message {
+	margin-bottom: 1.5em;
+}
+
+:root .kiwl-wishlist table.kiwl-table {
+	display: table;
+	width: 100%;
+	margin: 0 0 1.5em;
+	border: 1px solid var(--kiwl-line);
+	border-radius: 0;
+	border-collapse: collapse;
+	border-spacing: 0;
+	background: transparent;
+	font-size: inherit;
+	table-layout: auto;
+
+	// Some themes turn table rows into flex or block boxes; keep a real table.
+
+	thead {
+		display: table-header-group;
+	}
+
+	tbody {
+		display: table-row-group;
+	}
+
+	tr {
+		display: table-row;
+		float: none;
+		width: auto;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	thead th,
+	tbody td,
+	tbody tr:nth-child(n) td,
+	tbody tr:nth-child(n) th {
+		padding: 0.85em 1em;
+		border: 0;
+		border-bottom: 1px solid var(--kiwl-line);
+		background: transparent;
+		color: inherit;
+		font-size: inherit;
+		display: table-cell;
+		float: none;
+		min-width: 0;
+		line-height: 1.5;
+		letter-spacing: normal;
+		text-transform: none;
+		text-align: start;
+		vertical-align: middle;
+	}
+
+	thead th {
+		background: var(--kiwl-tint);
+		font-size: 0.875em;
+		font-weight: 600;
+		letter-spacing: normal;
+		text-transform: none;
+		white-space: nowrap;
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	tbody tr,
+	tbody tr:hover {
+		background: transparent;
+	}
+
+	.kiwl-col-image {
+		width: 90px;
+
+		a {
+			display: block;
+			border: 0;
+			box-shadow: none;
+		}
+
+		img {
+			display: block;
+			width: 70px;
+			max-width: none;
+			height: auto;
+			margin: 0;
+			border-radius: 4px;
+		}
+	}
+
+	.kiwl-col-remove {
+		width: 48px;
+		text-align: center;
+	}
+
+	.kiwl-col-add_to_cart {
+		white-space: nowrap;
+
+		.button {
+			margin: 0;
+		}
+	}
+
+	.kiwl-row.is-loading {
+		opacity: 0.5;
+	}
+
+	// WooCommerce adds its own labels to responsive tables; we add ours below.
+	td::before {
+		display: none;
+		content: none;
+	}
+}
+
+:root .kiwl-wishlist .kiwl-row__name {
+	font-weight: 600;
+	text-decoration: none;
+
+	&:hover,
+	&:focus {
+		text-decoration: underline;
+	}
+}
+
+.kiwl-row__variation {
+	display: block;
+	font-size: 0.875em;
+	opacity: 0.8;
+}
+
+.kiwl-stock {
+
+	&.is-instock {
+		color: #0f834d;
+	}
+
+	&.is-outofstock {
+		color: #b32d2e;
+	}
+
+	&.is-onbackorder {
+		color: #996800;
+	}
+}
+
+:root .kiwl-wishlist button.kiwl-remove {
+
+	@include kiwl-reset;
+	@include kiwl-states(transparent, inherit, transparent, var(--kiwl-tint), #b32d2e, transparent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2em;
+	height: 2em;
+	padding: 0;
+	border-width: 0;
+	border-radius: 50%;
+	font-size: 1.25em;
+	font-weight: 400;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.kiwl-add-to-cart.is-loading {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.kiwl-wishlist__empty {
+	padding: 2em 0;
+	text-align: center;
+}
+
+.kiwl-share {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em 1em;
+	margin-top: 1.5em;
+}
+
+.kiwl-share__label {
+	font-weight: 600;
+}
+
+:root .kiwl-share__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:root .kiwl-share__item {
+	margin: 0;
+	padding: 0;
+
+	&::before {
+		content: none;
+	}
+}
+
+:root .kiwl-wishlist .kiwl-share__link {
+
+	@include kiwl-reset;
+	@include kiwl-states(transparent, inherit, var(--kiwl-line-strong), transparent, var(--kiwl-share-color, inherit), currentcolor);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5em;
+	height: 2.5em;
+	padding: 0;
+	border-width: 1px;
+	border-radius: 50%;
+	font-size: inherit;
+	line-height: 1;
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+	&.is-copy {
+		--kiwl-share-color: var(--kiwl-icon, inherit);
+	}
+
+	
+
+	svg {
+		display: block;
+	}
+}
+
+.kiwl-share__icon.dashicons {
+	display: block;
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 1;
+}
+
+// Narrow wishlist (phone, or a theme with a slim content column): each row
+// becomes a card with the column name as a label. The container query reads
+// the wishlist's own width, not the screen's.
+@container kiwl-wishlist (max-width: 760px) {
+
+	:root .kiwl-wishlist table.kiwl-table {
+		border: 0;
+
+		thead {
+			display: none;
+		}
+
+		tbody,
+		tr {
+			display: block;
+		}
+
+		tbody tr {
+			margin: 0 0 1em;
+			border: 1px solid var(--kiwl-line);
+			border-radius: 6px;
+		}
+
+		tbody td,
+		tbody tr:nth-child(n) td {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: flex-end;
+			gap: 0.25em 0.35em;
+			width: auto;
+			padding: 0.65em 0.9em;
+			text-align: end;
+			white-space: normal;
+		}
+
+		tbody tr td:last-child {
+			border-bottom: 0;
+		}
+
+		td::before {
+			display: block;
+			flex: 0 0 auto;
+			margin: 0 auto 0 0;
+			float: none;
+			content: attr(data-title);
+			font-weight: 600;
+			text-align: start;
+		}
+
+		tbody tr:nth-child(n) td.kiwl-col-image {
+			justify-content: center;
+
+			&::before {
+				display: none;
+			}
+		}
+
+		.kiwl-row__variation {
+			flex-basis: 100%;
+		}
+
+		.kiwl-note {
+			align-items: flex-end;
+		}
+
+		.kiwl-note__text {
+			text-align: end;
+		}
+	}
+}
+
+// Header counter. The number sits as a badge on the icon.
+:root a.kiwl-counter,
+:root .kiwl-counter {
+
+	@include kiwl-states(transparent, inherit, transparent, transparent, inherit, transparent);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	border: 0;
+	box-shadow: none;
+
+	// Hidden while empty when "Show when the wishlist is empty" is off.
+	&.hide-when-empty.is-empty {
+		display: none;
+	}
+}
+
+.kiwl-counter__icon {
+	position: relative;
+	display: inline-flex;
+	color: var(--kiwl-icon, currentcolor);
+
+	.kiwl-icon {
+		display: block;
+		width: 22px;
+		height: 22px;
+	}
+}
+
+.kiwl-counter__text {
+	margin-inline-start: 6px;
+}
+
+.kiwl-counter__count {
+	position: absolute;
+	top: -7px;
+	inset-inline-end: -9px;
+	box-sizing: border-box;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background: var(--kiwl-icon, #e2264d);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-align: center;
+}
+
+.kiwl-screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+	white-space: nowrap;
+}
+
+// A sale badge in the same corner: move the icon below it.
+.wc-block-product:has(.wc-block-components-product-sale-badge--align-right) > .kiwl-overlay.is-right,
+.wc-block-components-product-image:has(.wc-block-components-product-sale-badge--align-right) > .kiwl-overlay.is-right,
+.wc-block-product:has(.wc-block-components-product-sale-badge--align-left) > .kiwl-overlay.is-left,
+.wc-block-components-product-image:has(.wc-block-components-product-sale-badge--align-left) > .kiwl-overlay.is-left {
+	top: 52px;
+}
+
+// Product Collection block: the image wrapper holds the overlay button.
+.wc-block-components-product-image:has(> .kiwl-overlay) {
+	position: relative;
+}
+
+// Button placed around blocks in block templates and product blocks.
+.kiwl-block-placement {
+	margin: 0.75em 0;
+}

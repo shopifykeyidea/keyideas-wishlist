@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kiwl/counter",
+	"version": "0.1.0",
+	"title": "Wishlist Counter",
+	"category": "woocommerce",
+	"icon": "heart",
+	"description": "An icon with the number of saved products that links to the wishlist page. Put it in the header.",
+	"keywords": [ "wishlist", "counter", "header" ],
+	"textdomain": "keyideas-wishlist",
+	"attributes": {
+		"text": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"typography": {
+			"fontSize": true
+		},
+		"color": {
+			"text": true,
+			"background": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "kiwl-blocks-editor",
+	"editorStyle": "kiwl-frontend"
+}

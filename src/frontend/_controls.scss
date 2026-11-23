@@ -1,0 +1,127 @@
+/**
+ * Shared helpers for storefront controls (free and Pro styles).
+ *
+ * Themes style every <button>, <select> and link in each state (hover,
+ * focus, active), often with selectors like `[type="button"]:hover` or
+ * `.site button:focus`. Our controls set every state themselves, and their
+ * rules sit under :root so they outweigh those theme rules. Colours come
+ * from the plugin settings (CSS variables), never from the theme's button.
+ */
+
+// Hairline and field border that work on light and dark themes.
+@mixin kiwl-lines {
+	--kiwl-line: rgba(128, 128, 128, 0.25);
+	--kiwl-line-strong: rgba(128, 128, 128, 0.5);
+	--kiwl-tint: rgba(128, 128, 128, 0.12);
+
+	@supports (color: color-mix(in srgb, red, blue)) {
+		--kiwl-line: color-mix(in srgb, currentcolor 14%, transparent);
+		--kiwl-line-strong: color-mix(in srgb, currentcolor 35%, transparent);
+		--kiwl-tint: color-mix(in srgb, currentcolor 8%, transparent);
+	}
+}
+
+// Undo what themes put on buttons, link buttons and fields.
+@mixin kiwl-reset {
+	box-sizing: border-box;
+	width: auto;
+	min-width: 0;
+	max-width: 100%;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	border-style: solid;
+	box-shadow: none;
+	font-family: inherit;
+	font-style: normal;
+	letter-spacing: normal;
+	text-shadow: none;
+	text-transform: none;
+	vertical-align: middle;
+	opacity: 1;
+	filter: none;
+	transform: none;
+	appearance: none;
+}
+
+// Colours for every state. Keyboard focus gets a ring in the accent colour;
+// mouse focus gets nothing from the theme.
+@mixin kiwl-states($bg, $color, $border, $bg-h, $color-h, $border-h, $decoration: none) {
+	border-color: $border;
+	background: $bg;
+	color: $color;
+	text-decoration: $decoration;
+
+	&:focus,
+	&:active,
+	&:visited {
+		border-color: $border;
+		outline: none;
+		background: $bg;
+		box-shadow: none;
+		color: $color;
+		text-decoration: $decoration;
+	}
+
+	&:hover,
+	&:focus-visible {
+		border-color: $border-h;
+		background: $bg-h;
+		color: $color-h;
+		text-decoration: $decoration;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--kiwl-focus, var(--kiwl-icon, currentcolor));
+		outline-offset: 2px;
+	}
+}
+
+// Select box with our own arrow (no theme arrow, no OS look).
+@mixin kiwl-select($bg: transparent, $color: inherit) {
+
+	@include kiwl-reset;
+	display: inline-block;
+	min-height: 2.5em;
+	padding: 0.45em 2.25em 0.45em 0.75em;
+	border-width: 1px;
+	border-radius: 6px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23808080' stroke-width='1.6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.75em center;
+	background-size: 11px 8px;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: 1.4;
+	cursor: pointer;
+
+	&,
+	&:focus,
+	&:active,
+	&:hover {
+		border-color: var(--kiwl-line-strong);
+		outline: none;
+		background-color: $bg;
+		box-shadow: none;
+		color: $color;
+	}
+
+	&:hover {
+		border-color: var(--kiwl-focus, var(--kiwl-icon, currentcolor));
+	}
+
+	&:focus-visible {
+		border-color: var(--kiwl-focus, var(--kiwl-icon, currentcolor));
+		outline: 2px solid var(--kiwl-focus, var(--kiwl-icon, currentcolor));
+		outline-offset: 1px;
+	}
+
+	&::-ms-expand {
+		display: none;
+	}
+
+	option {
+		background: #fff;
+		color: #1e1e1e;
+	}
+}

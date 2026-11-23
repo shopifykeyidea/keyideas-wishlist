@@ -1,0 +1,25 @@
+{
+  "name": "keyideas-wishlist",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build tooling for the Keyideas Wishlist WordPress plugin.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "npm run build:admin && npm run build:frontend && npm run build:blocks",
+    "build:admin": "wp-scripts build src/admin/index.js --output-path=build/admin",
+    "build:frontend": "wp-scripts build src/frontend/index.js --output-path=build/frontend",
+    "build:blocks": "wp-scripts build src/blocks/index.js --output-path=build/blocks",
+    "start": "wp-scripts start src/admin/index.js --output-path=build/admin",
+    "start:frontend": "wp-scripts start src/frontend/index.js --output-path=build/frontend",
+    "start:blocks": "wp-scripts start src/blocks/index.js --output-path=build/blocks",
+    "lint:js": "wp-scripts lint-js src",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\""
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

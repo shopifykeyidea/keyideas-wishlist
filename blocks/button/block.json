@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kiwl/button",
+	"version": "0.1.0",
+	"title": "Wishlist Button",
+	"category": "woocommerce",
+	"icon": "heart",
+	"description": "The add-to-wishlist button. Inside a product page or a product list it saves that product; elsewhere pick a product.",
+	"keywords": [ "wishlist", "favorite", "save for later" ],
+	"textdomain": "keyideas-wishlist",
+	"attributes": {
+		"productId": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "kiwl-blocks-editor",
+	"editorStyle": "kiwl-frontend"
+}

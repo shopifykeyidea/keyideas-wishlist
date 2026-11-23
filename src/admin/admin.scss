@@ -1,0 +1,2491 @@
+// Keyideas Wishlist admin.
+// Colours follow the WordPress admin palette.
+// The accent follows the user's admin colour scheme.
+
+$accent: var(--wp-admin-theme-color, #3858e9);
+$accent-soft: color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 9%, #fff);
+$text: #1e1e1e;
+$muted: #646970;
+$border: #e2e4e7;
+$border-light: #f0f0f1;
+$surface: #fff;
+$surface-alt: #f6f7f7;
+$radius: 8px;
+$shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+$success: #00a32a;
+$warning: #dba617;
+
+// Page shell.
+.kiwl-admin {
+	max-width: 1480px;
+	margin-top: 12px;
+	color: $text;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+.kiwl-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	min-height: 64px;
+	padding: 0 8px 0 20px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: $radius;
+	box-shadow: $shadow;
+}
+
+.kiwl-header__brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.kiwl-header__logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 8px;
+	background: #fdecef;
+	color: #e2264d;
+}
+
+.kiwl-admin .kiwl-header__name {
+	margin: 0;
+	padding: 0;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.kiwl-badge {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: $border-light;
+	color: $muted;
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.kiwl-header__nav {
+	display: flex;
+	align-self: stretch;
+	gap: 4px;
+}
+
+.kiwl-header__tab {
+	position: relative;
+	display: inline-flex;
+	text-decoration: none;
+	align-items: center;
+	gap: 6px;
+	padding: 0 14px;
+	border: 0;
+	background: none;
+	color: $muted;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+
+	.dashicon {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		right: 10px;
+		bottom: -1px;
+		left: 10px;
+		height: 2px;
+		border-radius: 2px 2px 0 0;
+		background: transparent;
+	}
+
+	&:hover {
+		color: $text;
+	}
+
+	// Link tabs (extra header links): no WordPress link focus shadow.
+	&:focus {
+		box-shadow: none;
+	}
+
+	&:focus-visible {
+		border-radius: 6px;
+		outline: 2px solid $accent;
+		outline-offset: -6px;
+	}
+
+	&.is-active {
+		color: $accent;
+
+		&::after {
+			background: $accent;
+		}
+	}
+}
+
+.kiwl-admin .wp-header-end {
+	margin: 0;
+	border: 0;
+}
+
+.kiwl-main {
+	margin-top: 20px;
+	container: kiwl / inline-size;
+
+	.components-notice {
+		margin: 0 0 16px;
+	}
+}
+
+.kiwl-loading {
+	display: flex;
+	justify-content: center;
+	padding: 48px 0;
+}
+
+// Card.
+.kiwl-card {
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: $radius;
+	box-shadow: $shadow;
+
+	&.is-danger {
+		border-color: #f1c4c4;
+
+		.kiwl-card__title {
+			color: #b32d2e;
+		}
+	}
+}
+
+.kiwl-card__header {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 20px;
+	border-bottom: 1px solid $border-light;
+}
+
+.kiwl-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: $accent-soft;
+	color: $accent;
+}
+
+.kiwl-card__heading {
+	flex: 1;
+	min-width: 0;
+}
+
+.kiwl-admin .kiwl-card__title {
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: $text;
+}
+
+.kiwl-card__description {
+	margin: 2px 0 0;
+	color: $muted;
+	font-size: 13px;
+}
+
+.kiwl-card__actions {
+	flex-shrink: 0;
+}
+
+.kiwl-card__body {
+	padding: 16px 20px;
+
+	&:empty {
+		display: none;
+	}
+}
+
+.kiwl-card__header:has(+ .kiwl-card__body:empty) {
+	border-bottom: 0;
+}
+
+// Folding card (Section "collapsible"): the heading is a button.
+.kiwl-card.is-closed .kiwl-card__header {
+	border-bottom: 0;
+}
+
+.kiwl-card__toggle {
+	display: flex;
+	flex: 1;
+	align-items: flex-start;
+	gap: 12px;
+	min-width: 0;
+	margin: -4px;
+	padding: 4px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 2px;
+	}
+
+	&:hover .kiwl-card__title {
+		color: $accent;
+	}
+}
+
+.kiwl-card__chevron {
+	flex-shrink: 0;
+	align-self: center;
+	margin-left: auto;
+	color: $muted;
+	transition: transform 0.15s ease;
+
+	[aria-expanded="true"] > & {
+		transform: rotate(180deg);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+// Settings layout: section nav, content, live preview.
+.kiwl-settings {
+	display: grid;
+	grid-template-columns: 230px minmax(0, 1fr) 360px;
+	gap: 24px;
+	align-items: start;
+}
+
+.kiwl-subnav {
+	position: sticky;
+	top: 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	// Fits the screen under the admin bar; the list scrolls inside.
+	--kiwl-subnav-gap: calc(64px + var(--wp-admin--admin-bar--height, 32px));
+	max-height: calc(100vh - var(--kiwl-subnav-gap));
+	min-height: 0;
+}
+
+.kiwl-subnav__search {
+	flex-shrink: 0;
+}
+
+.kiwl-subnav__list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-height: 0;
+	margin-right: -6px;
+	padding-right: 6px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+
+.kiwl-subnav__group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.kiwl-subnav__group-title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0 12px 2px;
+	color: $muted;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.kiwl-subnav__count {
+	padding: 0 6px;
+	border-radius: 999px;
+	background: $border-light;
+	font-size: 10px;
+	letter-spacing: 0;
+}
+
+.kiwl-subnav__empty {
+	margin: 0;
+	padding: 8px 12px;
+	color: $muted;
+}
+
+.kiwl-subnav__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid transparent;
+	border-radius: $radius;
+	background: none;
+	color: $text;
+	text-align: left;
+	cursor: pointer;
+
+	> .dashicon {
+		flex-shrink: 0;
+		width: 32px;
+		height: 32px;
+		padding: 7px;
+		border: 1px solid $border;
+		border-radius: 8px;
+		background: $surface;
+		color: $muted;
+		font-size: 16px;
+	}
+
+	&:hover {
+		background: rgba(255, 255, 255, 0.6);
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 1px;
+	}
+
+	&.is-active {
+		background: $surface;
+		border-color: $border;
+		box-shadow: $shadow;
+
+		> .dashicon {
+			border-color: transparent;
+			background: $accent-soft;
+			color: $accent;
+		}
+
+		.kiwl-subnav__title {
+			color: $accent;
+		}
+	}
+}
+
+.kiwl-subnav__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.kiwl-subnav__title {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.kiwl-subnav__badge {
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: $accent;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	vertical-align: 1px;
+}
+
+.kiwl-subnav__description {
+	color: $muted;
+	font-size: 12px;
+}
+
+.kiwl-settings__content {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.kiwl-settings__intro {
+
+	h2 {
+		margin: 0;
+		font-size: 20px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	p {
+		margin: 2px 0 0;
+		color: $muted;
+	}
+}
+
+.kiwl-settings__preview {
+	position: sticky;
+	top: 48px;
+}
+
+@container kiwl (max-width: 1180px) {
+
+	.kiwl-settings {
+		grid-template-columns: minmax(0, 1fr) 340px;
+	}
+
+	.kiwl-subnav {
+		position: static;
+		grid-column: 1 / -1;
+		max-height: none;
+	}
+
+	.kiwl-subnav__search {
+		max-width: 320px;
+	}
+
+	.kiwl-subnav__list {
+		overflow: visible;
+	}
+
+	.kiwl-subnav__group {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.kiwl-subnav__group-title {
+		flex-basis: 100%;
+	}
+
+	.kiwl-subnav__item {
+		width: auto;
+		padding: 6px 12px 6px 6px;
+	}
+
+	.kiwl-subnav__description {
+		display: none;
+	}
+}
+
+@container kiwl (max-width: 820px) {
+
+	.kiwl-settings {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.kiwl-settings__preview {
+		position: static;
+	}
+}
+
+// Setting rows.
+.kiwl-field {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+	gap: 8px 32px;
+	align-items: center;
+	padding: 14px 0;
+	border-top: 1px solid $border-light;
+
+	&:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	&:last-child {
+		padding-bottom: 0;
+	}
+
+	&.is-compact {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	&.is-stacked {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&.is-disabled {
+		opacity: 0.5;
+	}
+}
+
+.kiwl-field__label {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	color: $text;
+}
+
+.kiwl-field__help {
+	margin: 2px 0 0;
+	color: $muted;
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+.kiwl-field__control {
+	min-width: 0;
+
+	.components-range-control {
+		width: 100%;
+	}
+}
+
+.kiwl-field__link {
+	display: inline-block;
+	margin-top: 6px;
+}
+
+.kiwl-inline-note {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 14px 0 0;
+	padding: 10px 12px;
+	border-radius: 6px;
+	background: $surface-alt;
+	color: $text;
+	font-size: 12.5px;
+
+	.dashicon {
+		color: $accent;
+	}
+}
+
+// Segmented control.
+.kiwl-segmented {
+	display: flex;
+	padding: 3px;
+	border-radius: 7px;
+	background: $border-light;
+
+	button {
+		flex: 1;
+		padding: 7px 8px;
+		border: 0;
+		border-radius: 5px;
+		background: none;
+		color: $muted;
+		font-size: 12.5px;
+		font-weight: 500;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:hover {
+			color: $text;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $accent;
+		}
+
+		&.is-selected {
+			background: $surface;
+			color: $text;
+			font-weight: 600;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+		}
+	}
+}
+
+// Icon tiles.
+.kiwl-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: 10px;
+
+	button {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		padding: 16px 8px 12px;
+		border: 1.5px solid $border;
+		border-radius: $radius;
+		background: $surface;
+		color: $text;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background-color 0.15s ease;
+
+		&:hover {
+			border-color: #a7aaad;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $accent;
+			outline-offset: 2px;
+		}
+
+		&.is-selected {
+			border-color: $accent;
+			background: $accent-soft;
+			color: $accent;
+
+			&::after {
+				content: "";
+				position: absolute;
+				top: 6px;
+				right: 6px;
+				width: 16px;
+				height: 16px;
+				border-radius: 50%;
+				background: $accent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.4 2.3L12 5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+			}
+		}
+	}
+}
+
+.kiwl-tiles__name {
+	font-size: 12px;
+	font-weight: 500;
+}
+
+// Colour grid and control.
+.kiwl-color-grid {
+	display: flex;
+	flex-direction: column;
+
+	&.is-disabled .kiwl-color-grid__label {
+		color: $muted;
+	}
+}
+
+.kiwl-color-grid__row {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr);
+	gap: 12px;
+	align-items: center;
+	padding: 10px 0;
+	border-top: 1px solid $border-light;
+
+	&.is-head {
+		padding-top: 0;
+		border-top: 0;
+		color: $muted;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.4px;
+		text-transform: uppercase;
+	}
+
+	&:last-child {
+		padding-bottom: 0;
+	}
+}
+
+.kiwl-color-grid__label {
+	font-weight: 600;
+}
+
+.kiwl-color {
+	display: block;
+}
+
+.kiwl-color__toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	height: 36px;
+	padding: 4px 10px 4px 4px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	background: $surface;
+	color: $text;
+	cursor: pointer;
+	transition: border-color 0.15s ease;
+
+	&:hover:not(:disabled) {
+		border-color: $accent;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 1px;
+	}
+
+	&:disabled {
+		cursor: not-allowed;
+		opacity: 0.45;
+	}
+
+	&.is-empty .kiwl-color__value {
+		color: $muted;
+		font-family: inherit;
+	}
+}
+
+.kiwl-color__swatch {
+	position: relative;
+	flex-shrink: 0;
+	width: 26px;
+	height: 26px;
+	overflow: hidden;
+	border-radius: 50%;
+	background-color: #fff;
+	background-image:
+		linear-gradient(45deg, #ddd 25%, transparent 25%),
+		linear-gradient(-45deg, #ddd 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, #ddd 75%),
+		linear-gradient(-45deg, transparent 75%, #ddd 75%);
+	background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+	background-size: 8px 8px;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+
+	span {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+	}
+}
+
+.kiwl-color__value {
+	overflow: hidden;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.kiwl-color-popover .components-popover__content {
+	padding: 8px;
+}
+
+.kiwl-color-popover__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 4px;
+	padding-top: 8px;
+	border-top: 1px solid $border-light;
+}
+
+// Sortable table columns.
+.kiwl-columns__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 12px;
+	margin: 0 0 10px;
+}
+
+.kiwl-columns__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.kiwl-columns__count {
+	min-width: 20px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: $border-light;
+	color: $muted;
+	font-size: 11px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.kiwl-columns__hint {
+	color: $muted;
+	font-size: 12px;
+}
+
+.kiwl-columns__list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0 0 20px;
+	padding: 8px;
+	border: 1px solid $border-light;
+	border-radius: 10px;
+	background: $surface-alt;
+	list-style: none;
+}
+
+.kiwl-columns__item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	margin: 0;
+	padding: 0 6px 0 4px;
+	border: 1px solid $border;
+	border-radius: 8px;
+	background: $surface;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+	cursor: grab;
+	user-select: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+	&:hover {
+		border-color: #c3c4c7;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+
+		.kiwl-columns__grip {
+			color: $accent;
+		}
+	}
+
+	&:hover,
+	&:focus-within {
+
+		.kiwl-columns__actions {
+			opacity: 1;
+		}
+	}
+
+	&:active {
+		cursor: grabbing;
+	}
+
+	// The slot the dragged row will drop into.
+	&.is-placeholder {
+		border: 1.5px dashed $accent;
+		background: $accent-soft;
+		box-shadow: none;
+
+		> * {
+			visibility: hidden;
+		}
+	}
+}
+
+// No hover effects on other rows while sorting.
+.kiwl-columns__list.is-sorting .kiwl-columns__item:not(.is-placeholder) {
+	border-color: $border;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+
+	.kiwl-columns__actions {
+		opacity: 0.55;
+	}
+}
+
+.kiwl-columns__grip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 32px;
+	border-radius: 4px;
+	color: #a7aaad;
+	transition: color 0.15s ease;
+}
+
+.kiwl-columns__position {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: $accent-soft;
+	color: $accent;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.kiwl-columns__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 30px;
+	height: 30px;
+	border-radius: 7px;
+	background: $surface-alt;
+	color: $muted;
+
+	.dashicon {
+		width: 18px;
+		height: 18px;
+		font-size: 18px;
+	}
+}
+
+.kiwl-columns__name {
+	flex: 1;
+	min-width: 0;
+	font-weight: 600;
+}
+
+.kiwl-columns__actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	opacity: 0.55;
+	transition: opacity 0.15s ease;
+
+	.components-button {
+		color: $muted;
+
+		&:hover:not(:disabled) {
+			color: $accent;
+		}
+	}
+}
+
+.kiwl-columns__divider {
+	width: 1px;
+	height: 18px;
+	margin: 0 4px;
+	background: $border;
+}
+
+.kiwl-columns__hidden {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.kiwl-columns__empty {
+	margin: 0;
+	color: $muted;
+	font-size: 12.5px;
+}
+
+.kiwl-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 34px;
+	padding: 0 8px 0 10px;
+	border: 1.5px dashed #c3c4c7;
+	border-radius: 999px;
+	background: $surface;
+	color: $text;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+	.dashicon {
+		width: 16px;
+		height: 16px;
+		color: $muted;
+		font-size: 16px;
+	}
+
+	.kiwl-chip__plus {
+		color: $accent;
+	}
+
+	&:hover {
+		border-color: $accent;
+		border-style: solid;
+		background: $accent-soft;
+		color: $accent;
+
+		.dashicon {
+			color: $accent;
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 2px;
+	}
+}
+
+// Save bar.
+.kiwl-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: $radius;
+	box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+
+	&.is-dirty {
+		border-color: #f0d98c;
+
+		.kiwl-savebar__status {
+			color: $text;
+		}
+
+		.kiwl-savebar__dot {
+			background: $warning;
+		}
+	}
+
+	&.is-saved .kiwl-savebar__dot {
+		background: $success;
+	}
+}
+
+.kiwl-savebar__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: $muted;
+	font-weight: 500;
+}
+
+.kiwl-savebar__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #c3c4c7;
+}
+
+.kiwl-savebar__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.kiwl-savebar__reset.components-button {
+	color: $muted;
+
+	&:hover:not(:disabled) {
+		color: #b32d2e;
+	}
+}
+
+.kiwl-savebar__divider {
+	width: 1px;
+	height: 24px;
+	background: $border;
+}
+
+.kiwl-reset-dialog p {
+	margin: 0 0 12px;
+	color: $muted;
+}
+
+.kiwl-reset-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+// Live preview.
+.kiwl-preview {
+	overflow: hidden;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: $radius;
+	box-shadow: $shadow;
+}
+
+.kiwl-preview__header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 16px;
+	border-bottom: 1px solid $border-light;
+	font-weight: 600;
+}
+
+.kiwl-preview__live {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: $success;
+	box-shadow: 0 0 0 3px rgba(0, 163, 42, 0.18);
+}
+
+.kiwl-preview__hint {
+	margin-left: auto;
+	color: $muted;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.kiwl-preview__body {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	max-height: calc(100vh - 140px);
+	overflow: auto;
+	padding: 16px;
+	background: $surface-alt;
+}
+
+.kiwl-preview__label {
+	margin: 0 0 8px;
+	color: $muted;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.4px;
+	text-transform: uppercase;
+}
+
+.kiwl-preview__states {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.kiwl-preview__state {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 12px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: 6px;
+
+	> span:first-child {
+		color: $muted;
+		font-size: 12px;
+	}
+}
+
+.kiwl-preview__hidden {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 12px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 6px;
+	color: $muted;
+	font-size: 12px;
+}
+
+.kiwl-preview__caption {
+	margin: 6px 0 0;
+	color: $muted;
+	font-size: 12px;
+}
+
+.kiwl-preview__facts {
+	margin: 0;
+	padding: 10px 12px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: 6px;
+	font-size: 12.5px;
+
+	li {
+		position: relative;
+		margin: 0;
+		padding-left: 14px;
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 7px;
+			left: 0;
+			width: 5px;
+			height: 5px;
+			border-radius: 50%;
+			background: $accent;
+		}
+
+		+ li {
+			margin-top: 4px;
+		}
+	}
+}
+
+// Demo button. Settings arrive as CSS custom properties;
+// empty ones fall back to theme-like defaults.
+.kiwl-demo-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	padding: 0;
+	border: 0 solid var(--kiwl-border, transparent);
+	border-radius: var(--kiwl-radius, 4px);
+	background: var(--kiwl-bg, transparent);
+	color: var(--kiwl-text, #1e1e1e);
+	font-size: var(--kiwl-font-size, 14px);
+	font-weight: 500;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+	&.has-box {
+		padding: 8px 14px;
+		border-width: var(--kiwl-border-w, 0);
+	}
+
+	.kiwl-icon {
+		width: var(--kiwl-icon-size, 18px);
+		height: var(--kiwl-icon-size, 18px);
+	}
+
+	&:hover,
+	&.is-hover {
+		border-color: var(--kiwl-border-h, var(--kiwl-border, transparent));
+		background: var(--kiwl-bg-h, var(--kiwl-bg, transparent));
+		color: var(--kiwl-text-h, var(--kiwl-text, #1e1e1e));
+
+		.kiwl-demo-btn__icon {
+			color: var(--kiwl-icon-h, var(--kiwl-icon, currentColor));
+		}
+	}
+
+	&.is-theme {
+		padding: 10px 18px;
+		border: 0;
+		border-radius: 3px;
+		background: #1e1e1e;
+		color: #fff;
+
+		&:hover,
+		&.is-hover {
+			background: #3c434a;
+			color: #fff;
+		}
+	}
+
+	&.is-compact {
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+
+		.kiwl-icon {
+			width: 18px;
+			height: 18px;
+		}
+	}
+}
+
+.kiwl-demo-btn__icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	color: var(--kiwl-icon, currentColor);
+}
+
+// Storefront mock-ups.
+.kiwl-mock {
+	font-size: 12px;
+}
+
+.kiwl-mock__image {
+	position: relative;
+	border-radius: 4px;
+	background: linear-gradient(135deg, #eceef1, #d9dde2);
+}
+
+.kiwl-mock--single {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	gap: 12px;
+	padding: 12px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: 6px;
+
+	.kiwl-mock__image {
+		height: 120px;
+	}
+}
+
+.kiwl-mock__summary {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	min-width: 0;
+}
+
+.kiwl-mock__title {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.kiwl-mock__price {
+	font-weight: 600;
+}
+
+.kiwl-mock__line {
+	width: 90%;
+	height: 6px;
+	border-radius: 3px;
+	background: #e2e4e7;
+
+	&.is-short {
+		width: 55%;
+	}
+}
+
+.kiwl-mock__meta {
+	width: 40%;
+	height: 6px;
+	border-radius: 3px;
+	background: $border-light;
+}
+
+.kiwl-mock__cart {
+	display: flex;
+	gap: 6px;
+}
+
+.kiwl-mock__qty {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	font-size: 11px;
+}
+
+.kiwl-mock__cart-btn {
+	padding: 6px 10px;
+	border-radius: 3px;
+	background: #1e1e1e;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 500;
+	text-align: center;
+	white-space: nowrap;
+
+	&.is-small {
+		padding: 4px 8px;
+		font-size: 10px;
+	}
+}
+
+.kiwl-mock__slot .kiwl-demo-btn {
+	font-size: var(--kiwl-font-size, 13px);
+}
+
+.kiwl-mock--grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.kiwl-mock__card {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	padding: 8px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: 6px;
+
+	.kiwl-mock__image {
+		height: 104px;
+	}
+
+	.kiwl-demo-btn:not(.is-compact) {
+		font-size: var(--kiwl-font-size, 12px);
+	}
+}
+
+.kiwl-mock__corner {
+	position: absolute;
+	top: 6px;
+
+	&.is-right {
+		right: 6px;
+	}
+
+	&.is-left {
+		left: 6px;
+	}
+}
+
+.kiwl-mock__table-wrap {
+	overflow-x: auto;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: 6px;
+}
+
+.kiwl-mock__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 11px;
+
+	th {
+		padding: 7px 8px;
+		background: $surface-alt;
+		color: $muted;
+		font-weight: 600;
+		text-align: left;
+		white-space: nowrap;
+	}
+
+	td {
+		padding: 8px;
+		border-top: 1px solid $border-light;
+		vertical-align: middle;
+	}
+}
+
+.kiwl-mock__thumb {
+	display: block;
+	width: 28px;
+	height: 28px;
+	border-radius: 3px;
+	background: linear-gradient(135deg, #eceef1, #d9dde2);
+}
+
+.kiwl-mock__stock {
+	color: #007017;
+	white-space: nowrap;
+
+	&.is-out {
+		color: #b32d2e;
+	}
+}
+
+.kiwl-mock__remove {
+	color: $muted;
+	font-size: 15px;
+}
+
+.kiwl-mock__share {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin-top: 10px;
+	font-size: 12px;
+}
+
+.kiwl-mock__share-text {
+	font-weight: 600;
+}
+
+.kiwl-mock__share-icons {
+	display: flex;
+	gap: 6px;
+}
+
+.kiwl-mock__share-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border: 1px solid $border;
+	border-radius: 50%;
+	background: $surface;
+	color: $muted;
+
+	.dashicon {
+		width: 14px;
+		height: 14px;
+		font-size: 14px;
+	}
+}
+
+.kiwl-mock__header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 14px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: 6px;
+
+	& + & {
+		margin-top: 8px;
+	}
+}
+
+.kiwl-mock__logo {
+	width: 44px;
+	height: 12px;
+	border-radius: 3px;
+	background: #1e1e1e;
+}
+
+.kiwl-mock__nav {
+	flex: 1;
+	max-width: 120px;
+	height: 6px;
+	border-radius: 3px;
+	background: #e2e4e7;
+}
+
+.kiwl-mock__counter {
+	position: relative;
+	display: inline-flex;
+	margin-left: auto;
+	color: #1e1e1e;
+
+	&.is-hidden {
+		color: $muted;
+		font-size: 11px;
+		font-style: italic;
+	}
+}
+
+.kiwl-mock__badge {
+	position: absolute;
+	top: -7px;
+	right: -9px;
+	min-width: 17px;
+	height: 17px;
+	padding: 0 4px;
+	border-radius: 999px;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 17px;
+	text-align: center;
+}
+
+.kiwl-mock__toast {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border: 1px solid #b8e6bf;
+	border-radius: 6px;
+	background: #edfaef;
+	color: #1e4620;
+	font-size: 12.5px;
+
+	.dashicon {
+		color: $success;
+	}
+
+	&.is-warning {
+		border-color: #f0d98c;
+		background: #fcf9e8;
+		color: #614a00;
+
+		.dashicon {
+			color: $warning;
+		}
+	}
+}
+
+// Dashboard.
+.kiwl-dashboard {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.kiwl-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+.kiwl-stat {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 20px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: $radius;
+	box-shadow: $shadow;
+}
+
+.kiwl-stat__icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: $accent-soft;
+	color: $accent;
+}
+
+.kiwl-stat__value {
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.1;
+}
+
+.kiwl-stat__label {
+	margin-top: 4px;
+	font-weight: 600;
+}
+
+.kiwl-stat__help {
+	margin-top: 2px;
+	color: $muted;
+	font-size: 12px;
+}
+
+.kiwl-table {
+	width: 100%;
+	border-collapse: collapse;
+
+	th {
+		padding: 0 12px 10px;
+		border-bottom: 1px solid $border;
+		color: $muted;
+		font-size: 12px;
+		font-weight: 600;
+		text-align: left;
+	}
+
+	td {
+		padding: 12px;
+		border-bottom: 1px solid $border-light;
+		vertical-align: middle;
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	th:first-child,
+	td:first-child {
+		padding-left: 0;
+	}
+
+	th:last-child,
+	td:last-child {
+		padding-right: 0;
+	}
+}
+
+.kiwl-table__rank {
+	width: 32px;
+	color: $muted;
+}
+
+.kiwl-table__product {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 500;
+
+	img {
+		border-radius: 4px;
+		object-fit: cover;
+	}
+}
+
+.kiwl-table th.kiwl-table__saves {
+	text-align: right;
+}
+
+.kiwl-table__saves {
+	width: 80px;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.kiwl-pill {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+
+	&.is-success {
+		background: #edfaef;
+		color: #007017;
+	}
+
+	&.is-muted {
+		background: $border-light;
+		color: #50575e;
+	}
+}
+
+.kiwl-empty {
+	padding: 32px 16px;
+	color: $muted;
+	text-align: center;
+
+	.dashicon {
+		width: 48px;
+		height: 48px;
+		padding: 12px;
+		border-radius: 50%;
+		background: $surface-alt;
+		font-size: 24px;
+	}
+
+	p {
+		margin: 4px 0 0;
+	}
+}
+
+.kiwl-empty__title {
+	color: $text;
+	font-weight: 600;
+}
+
+// Help.
+.kiwl-help {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	max-width: 960px;
+}
+
+.kiwl-steps {
+	margin: 0;
+	list-style: none;
+}
+
+.kiwl-steps__item {
+	display: flex;
+	gap: 14px;
+	margin: 0;
+	padding: 14px 0;
+	border-top: 1px solid $border-light;
+
+	&:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	&:last-child {
+		padding-bottom: 0;
+	}
+}
+
+.kiwl-steps__number {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: $accent-soft;
+	color: $accent;
+	font-weight: 600;
+}
+
+.kiwl-steps__title {
+	margin: 2px 0;
+	font-weight: 600;
+}
+
+.kiwl-steps__text {
+	margin: 0 0 6px;
+	color: $muted;
+}
+
+.kiwl-code {
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: $border-light;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.kiwl-copy-code {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.kiwl-admin * {
+		transition: none !important;
+	}
+}
+
+// Skeleton loading.
+@keyframes kiwl-shimmer {
+
+	0% {
+		background-position: 100% 0;
+	}
+
+	100% {
+		background-position: -100% 0;
+	}
+}
+
+.kiwl-bone {
+	display: block;
+	flex-shrink: 0;
+	max-width: 100%;
+	border-radius: 6px;
+	background: linear-gradient(90deg, #eceef1 25%, #f6f7f8 50%, #eceef1 75%);
+	background-size: 200% 100%;
+	animation: kiwl-shimmer 1.4s ease-in-out infinite;
+
+	&.is-box {
+		border-radius: 6px;
+	}
+
+	&.is-circle {
+		border-radius: 50%;
+	}
+}
+
+.kiwl-skeleton__stack {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+
+	&.is-grow {
+		padding-top: 2px;
+	}
+}
+
+.kiwl-skeleton__row {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+	padding: 14px 0;
+	border-top: 1px solid $border-light;
+
+	&:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	&:last-child {
+		padding-bottom: 0;
+	}
+}
+
+.kiwl-skeleton__nav {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+}
+
+.kiwl-skeleton__table-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 12px 0;
+	border-top: 1px solid $border-light;
+
+	&:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+}
+
+// Toasts: top centre, under the admin bar.
+@keyframes kiwl-toast-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(-12px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes kiwl-toast-timer {
+
+	from {
+		transform: scaleX(1);
+	}
+
+	to {
+		transform: scaleX(0);
+	}
+}
+
+.kiwl-toasts {
+	position: fixed;
+	top: 48px;
+	left: 50%;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	width: max-content;
+	max-width: calc(100vw - 32px);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.kiwl-toast {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 280px;
+	max-width: 520px;
+	padding: 10px 8px 10px 14px;
+	overflow: hidden;
+	border: 1px solid $border;
+	border-radius: $radius;
+	background: $surface;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+	color: $text;
+	font-weight: 500;
+	animation: kiwl-toast-in 0.2s ease-out;
+	pointer-events: auto;
+
+	&.is-success {
+		border-left: 4px solid $success;
+
+		.kiwl-toast__icon,
+		.kiwl-toast__timer {
+			color: $success;
+		}
+	}
+
+	&.is-error {
+		border-left: 4px solid #d63638;
+
+		.kiwl-toast__icon,
+		.kiwl-toast__timer {
+			color: #d63638;
+		}
+	}
+}
+
+.kiwl-toast__icon {
+	display: inline-flex;
+}
+
+.kiwl-toast__message {
+	flex: 1;
+}
+
+.kiwl-toast__close.components-button {
+	color: $muted;
+}
+
+.kiwl-toast__timer {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 2px;
+	background: currentcolor;
+	opacity: 0.5;
+	transform-origin: left;
+	animation: kiwl-toast-timer linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.kiwl-bone,
+	.kiwl-toast,
+	.kiwl-toast__timer {
+		animation: none;
+	}
+}
+
+// Slider with a reset icon button (Size and shape).
+.kiwl-range {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	.components-range-control {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+.kiwl-range__reset {
+	flex: none;
+}
+
+// Wishlists table (Dashboard). Same look as the "Most saved products" table.
+.kiwl-lists__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-bottom: 8px;
+
+	.components-select-control {
+		min-width: 160px;
+	}
+}
+
+.kiwl-lists__search {
+	flex: 1 1 240px;
+	max-width: 360px;
+}
+
+.kiwl-lists__count {
+	margin-left: auto;
+	color: $muted;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.kiwl-lists__error {
+	color: #b32d2e;
+}
+
+.kiwl-table-wrap {
+	overflow-x: auto;
+}
+
+.kiwl-lists__table {
+	min-width: 760px;
+
+	th,
+	td {
+		white-space: nowrap;
+	}
+
+	thead th,
+	thead td {
+		padding-top: 16px;
+		border-bottom: 1px solid $border;
+		vertical-align: bottom;
+	}
+
+	thead td {
+		padding-bottom: 10px;
+	}
+
+	tbody td {
+		padding-top: 14px;
+		padding-bottom: 14px;
+	}
+
+	&.is-loading tbody {
+		opacity: 0.5;
+	}
+
+	tr.is-open td {
+		border-bottom-color: transparent;
+	}
+}
+
+.kiwl-lists__check {
+	width: 28px;
+}
+
+.kiwl-admin input.kiwl-check {
+	margin: 0;
+}
+
+.kiwl-lists__id {
+	color: $muted;
+	font-variant-numeric: tabular-nums;
+}
+
+.kiwl-lists__actions {
+	width: 1%;
+	text-align: right;
+
+	.components-external-link {
+		margin-right: 4px;
+		vertical-align: middle;
+	}
+
+	.components-button {
+		vertical-align: middle;
+	}
+}
+
+.kiwl-lists__sub {
+	display: block;
+	margin-top: 2px;
+	color: $muted;
+	font-size: 12px;
+}
+
+.kiwl-lists__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 3px 10px 3px 6px;
+	border: 0;
+	border-radius: 999px;
+	background: $accent-soft;
+	color: $accent;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+	cursor: pointer;
+
+	.dashicon {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+	}
+
+	&:hover {
+		background: color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 16%, #fff);
+	}
+
+	&:disabled {
+		padding-left: 10px;
+		background: $border-light;
+		color: $muted;
+		cursor: default;
+
+		.dashicon {
+			display: none;
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 1px;
+	}
+}
+
+.kiwl-lists__detail td {
+	padding-top: 0;
+	white-space: normal;
+}
+
+.kiwl-list-items {
+	margin: 0 0 4px;
+	padding: 4px 16px;
+	border-radius: 6px;
+	background: $surface-alt;
+	list-style: none;
+
+	li {
+		display: grid;
+		grid-template-columns: 36px minmax(0, 1fr) auto auto;
+		gap: 12px;
+		align-items: center;
+		margin: 0;
+		padding: 8px 0;
+
+		+ li {
+			border-top: 1px solid $border;
+		}
+	}
+
+	img {
+		border-radius: 4px;
+		object-fit: cover;
+	}
+}
+
+.kiwl-list-items__name {
+	font-weight: 500;
+}
+
+.kiwl-list-items__variation {
+	display: block;
+	color: $muted;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.kiwl-list-items__date {
+	color: $muted;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.kiwl-list-items__empty,
+.kiwl-list-items__error {
+	margin: 0;
+	padding: 12px;
+	color: $muted;
+}
+
+.kiwl-owner {
+	display: inline-flex;
+	flex-direction: column;
+	font-weight: 500;
+
+	&.is-guest {
+		flex-direction: row;
+		align-items: center;
+		gap: 4px;
+		color: $muted;
+		font-weight: 400;
+
+		.dashicon {
+			width: 16px;
+			height: 16px;
+			font-size: 16px;
+		}
+	}
+}
+
+.kiwl-owner__email {
+	color: $muted;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+// Sortable headers look like the plain headers next to them.
+.kiwl-sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: $muted;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: inherit;
+	cursor: pointer;
+
+	.dashicon {
+		width: 14px;
+		height: 14px;
+		font-size: 14px;
+		opacity: 0;
+		transition: opacity 0.1s ease;
+	}
+
+	&:hover .dashicon,
+	&:focus-visible .dashicon {
+		opacity: 0.5;
+	}
+
+	&.is-active {
+		color: $text;
+
+		.dashicon {
+			opacity: 1;
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 2px;
+	}
+}
+
+.kiwl-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+	color: $muted;
+	font-size: 13px;
+}
+
+.kiwl-modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+// Share buttons on/off (Settings > Wishlist page).
+.kiwl-net-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.kiwl-net-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 36px;
+	padding: 0 10px 0 12px;
+	border: 1px solid $border;
+	border-radius: 999px;
+	background: $surface;
+	color: $muted;
+	font-size: 13px;
+	cursor: pointer;
+	transition: border-color 0.1s ease, background-color 0.1s ease, color 0.1s ease;
+
+	.dashicon {
+		width: 18px;
+		height: 18px;
+		font-size: 18px;
+	}
+
+	.kiwl-net-chip__state {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+		opacity: 0.6;
+	}
+
+	&:hover:not(:disabled) {
+		border-color: $accent;
+		color: $text;
+	}
+
+	&.is-on {
+		border-color: $accent;
+		background: $accent-soft;
+		color: $text;
+
+		.dashicon {
+			color: $accent;
+		}
+
+		.kiwl-net-chip__state {
+			opacity: 1;
+		}
+	}
+
+	&:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 2px;
+	}
+}
+
+// [kiwl_button] options table and examples (Settings > Placement).
+.kiwl-attr-table {
+	margin-top: 4px;
+
+	td {
+		padding-top: 10px;
+		padding-bottom: 10px;
+		font-size: 13px;
+	}
+}
+
+.kiwl-attr-table__values {
+	color: $muted;
+}
+
+.kiwl-examples {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.kiwl-example {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+}
+
+.kiwl-example__note {
+	color: $muted;
+	font-size: 12px;
+}
+
+// Help tab: topic links and documentation text.
+.kiwl-help-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 0;
+
+	a {
+		padding: 6px 12px;
+		border: 1px solid $border;
+		border-radius: 999px;
+		background: $surface;
+		color: $text;
+		font-size: 13px;
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			border-color: $accent;
+			color: $accent;
+		}
+	}
+}
+
+.kiwl-help__topic {
+	scroll-margin-top: 48px;
+}
+
+.kiwl-doc {
+	font-size: 13px;
+	line-height: 1.6;
+
+	h3 {
+		margin: 24px 0 8px;
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	ul {
+		margin: 0 0 12px;
+		padding-left: 18px;
+		list-style: disc;
+	}
+
+	li {
+		margin-bottom: 6px;
+	}
+
+	p {
+		margin: 0 0 12px;
+	}
+
+	> table {
+		margin-bottom: 8px;
+	}
+}
+
+.kiwl-faq {
+
+	details {
+		border-bottom: 1px solid $border-light;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	summary {
+		padding: 10px 0;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	p {
+		margin: 0 0 12px;
+		color: $muted;
+	}
+}

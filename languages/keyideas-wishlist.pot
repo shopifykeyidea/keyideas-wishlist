@@ -1,0 +1,2065 @@
+# Copyright (C) 2026 Keyideas
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Keyideas Wishlist 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/keyideas-wishlist\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-23T07:39:02+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: keyideas-wishlist\n"
+
+#. Plugin Name of the plugin
+#: keyideas-wishlist.php:8
+#: includes/Admin/AdminMenu.php:73
+#: includes/Admin/AdminMenu.php:74
+#: includes/Core/Privacy.php:232
+#: src/admin/App.js:94
+#: src/admin/App.js:102
+msgid "Keyideas Wishlist"
+msgstr ""
+
+#. Description of the plugin
+#: keyideas-wishlist.php:9
+msgid "Let WooCommerce shoppers save products to a wishlist, with guest lists, a wishlist page and a header counter."
+msgstr ""
+
+#. Author of the plugin
+#: keyideas-wishlist.php:14
+msgid "Keyideas"
+msgstr ""
+
+#. Author URI of the plugin
+#: keyideas-wishlist.php:15
+msgid "https://www.keyideasinfotech.com/"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:85
+#: includes/Admin/AdminMenu.php:86
+#: src/admin/App.js:18
+#: src/admin/tabs/Help.js:43
+#: src/admin/tabs/Help.js:667
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:111
+#: includes/Admin/AdminMenu.php:243
+#: src/admin/App.js:24
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:112
+#: src/admin/App.js:30
+msgid "Help"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:156
+msgid "The admin app is not built. Run \"npm install && npm run build\" in the plugin folder."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:161
+msgid "Keyideas Wishlist settings need JavaScript."
+msgstr ""
+
+#: includes/Core/Icons.php:29
+msgid "Heart"
+msgstr ""
+
+#: includes/Core/Icons.php:38
+msgid "Star"
+msgstr ""
+
+#: includes/Core/Icons.php:47
+msgid "Bookmark"
+msgstr ""
+
+#: includes/Core/Icons.php:56
+msgid "Shopping bag"
+msgstr ""
+
+#: includes/Core/Icons.php:69
+msgid "Flag"
+msgstr ""
+
+#: includes/Core/Installer.php:299
+msgctxt "Page title"
+msgid "Wishlist"
+msgstr ""
+
+#: includes/Core/Installer.php:300
+msgctxt "Page slug"
+msgid "wishlist"
+msgstr ""
+
+#. translators: 1: required WooCommerce version, 2: installed WooCommerce version.
+#: includes/Core/Plugin.php:91
+#, php-format
+msgid "Keyideas Wishlist needs WooCommerce %1$s or newer. You have version %2$s."
+msgstr ""
+
+#: includes/Core/Plugin.php:93
+msgid "Keyideas Wishlist needs WooCommerce. Please install and activate WooCommerce."
+msgstr ""
+
+#: includes/Core/Privacy.php:54
+#: includes/Core/Privacy.php:69
+#: includes/Core/Privacy.php:164
+#: includes/Frontend/Counter.php:75
+#: includes/Rest/AdminRoutes.php:281
+#: src/admin/tabs/Help.js:90
+msgid "Wishlist"
+msgstr ""
+
+#. translators: %d: product ID.
+#: includes/Core/Privacy.php:120
+#: includes/Rest/AdminRoutes.php:337
+#: includes/Rest/AdminRoutes.php:470
+#, php-format
+msgid "Product #%d"
+msgstr ""
+
+#: includes/Core/Privacy.php:126
+#: includes/Frontend/WishlistTable.php:116
+#: src/admin/options.js:59
+#: src/admin/tabs/Dashboard.js:47
+#: src/blocks/index.js:50
+msgid "Product"
+msgstr ""
+
+#: includes/Core/Privacy.php:130
+#: src/blocks/index.js:52
+msgid "Product ID"
+msgstr ""
+
+#: includes/Core/Privacy.php:138
+msgid "Options"
+msgstr ""
+
+#: includes/Core/Privacy.php:145
+msgid "Price when saved"
+msgstr ""
+
+#: includes/Core/Privacy.php:152
+msgid "Note"
+msgstr ""
+
+#: includes/Core/Privacy.php:158
+msgid "Date saved"
+msgstr ""
+
+#: includes/Core/Privacy.php:165
+msgid "Products saved to the wishlist."
+msgstr ""
+
+#: includes/Core/Privacy.php:227
+msgid "Keyideas Wishlist stores the products shoppers save. Add the text below to your privacy policy and change it to fit your store."
+msgstr ""
+
+#: includes/Core/Privacy.php:228
+msgid "Suggested text:"
+msgstr ""
+
+#: includes/Core/Privacy.php:229
+msgid "When you add a product to your wishlist, we store the product, the options you chose, its price and the date. If you are logged in, the wishlist is linked to your account. If you are not logged in, we set a cookie named kiwl_guest that holds a random code to find your wishlist, and a cookie named kiwl_has_list that only tells the page a wishlist exists. They are not linked to your name or email and expire after 30 days. When you log in, the products move to your account and both cookies are removed."
+msgstr ""
+
+#: includes/Core/Privacy.php:230
+msgid "Anyone with your wishlist share link can see the products in it."
+msgstr ""
+
+#: includes/Core/Settings.php:38
+#: src/admin/tabs/Settings.js:196
+msgid "Add to wishlist"
+msgstr ""
+
+#: includes/Core/Settings.php:39
+#: includes/Frontend/Assets.php:150
+msgid "View wishlist"
+msgstr ""
+
+#: includes/Core/Settings.php:68
+#: templates/wishlist.php:174
+msgid "Share your wishlist"
+msgstr ""
+
+#: includes/Core/Settings.php:253
+#: src/admin/options.js:137
+msgid "Button text before the product is saved."
+msgstr ""
+
+#: includes/Core/Settings.php:254
+#: src/admin/options.js:145
+msgid "Button text after the product is saved."
+msgstr ""
+
+#: includes/Core/Settings.php:258
+msgid "Show icon and text, icon only or text only."
+msgstr ""
+
+#: includes/Core/Settings.php:263
+msgid "Button icon."
+msgstr ""
+
+#: includes/Core/Settings.php:267
+msgid "Use the theme button design instead of the style settings."
+msgstr ""
+
+#: includes/Core/Settings.php:268
+msgid "Icon size in pixels."
+msgstr ""
+
+#: includes/Core/Settings.php:269
+msgid "Text size in pixels. 0 uses the theme size."
+msgstr ""
+
+#: includes/Core/Settings.php:270
+msgid "Corner radius in pixels."
+msgstr ""
+
+#: includes/Core/Settings.php:271
+msgid "Border width in pixels."
+msgstr ""
+
+#: includes/Core/Settings.php:272
+msgid "Icon colour."
+msgstr ""
+
+#: includes/Core/Settings.php:273
+msgid "Icon colour on hover. Empty keeps the normal colour."
+msgstr ""
+
+#: includes/Core/Settings.php:274
+msgid "Text colour. Empty uses the theme colour."
+msgstr ""
+
+#: includes/Core/Settings.php:275
+msgid "Text colour on hover. Empty keeps the normal colour."
+msgstr ""
+
+#: includes/Core/Settings.php:276
+msgid "Background colour. Empty means no background."
+msgstr ""
+
+#: includes/Core/Settings.php:277
+msgid "Background colour on hover. Empty keeps the normal colour."
+msgstr ""
+
+#: includes/Core/Settings.php:278
+msgid "Border colour. Empty means no border."
+msgstr ""
+
+#: includes/Core/Settings.php:279
+msgid "Border colour on hover. Empty keeps the normal colour."
+msgstr ""
+
+#: includes/Core/Settings.php:282
+msgid "Add the button to the single product page automatically. The shortcode and block work either way."
+msgstr ""
+
+#: includes/Core/Settings.php:286
+msgid "Button position on the single product page."
+msgstr ""
+
+#: includes/Core/Settings.php:288
+msgid "Add the button to the shop grid automatically. The shortcode and block work either way."
+msgstr ""
+
+#: includes/Core/Settings.php:292
+msgid "Button position in the shop grid."
+msgstr ""
+
+#: includes/Core/Settings.php:299
+msgid "Page that shows the wishlist."
+msgstr ""
+
+#: includes/Core/Settings.php:309
+msgid "Columns of the wishlist table."
+msgstr ""
+
+#: includes/Core/Settings.php:311
+msgid "Show share buttons on the wishlist page."
+msgstr ""
+
+#: includes/Core/Settings.php:315
+msgid "Text before the share buttons. Empty hides it."
+msgstr ""
+
+#: includes/Core/Settings.php:324
+msgid "Share buttons to show."
+msgstr ""
+
+#: includes/Core/Settings.php:326
+msgid "Remove a product from the wishlist once it is added to the cart."
+msgstr ""
+
+#: includes/Core/Settings.php:327
+msgid "Go to the cart page after adding a product to the cart from the wishlist."
+msgstr ""
+
+#: includes/Core/Settings.php:330
+msgid "Let visitors who are not logged in use the wishlist."
+msgstr ""
+
+#: includes/Core/Settings.php:331
+msgid "Show the header counter when the wishlist is empty."
+msgstr ""
+
+#: includes/Core/Settings.php:332
+msgid "Delete all wishlist data when the plugin is deleted."
+msgstr ""
+
+#: includes/Data/Items.php:40
+#: includes/Rest/AdminRoutes.php:319
+#: includes/Rest/AdminRoutes.php:359
+#: includes/Rest/PublicRoutes.php:355
+msgid "Wishlist not found."
+msgstr ""
+
+#: includes/Data/Items.php:77
+msgid "Could not save the product."
+msgstr ""
+
+#: includes/Data/Items.php:254
+msgid "This product cannot be added to the wishlist."
+msgstr ""
+
+#: includes/Frontend/Assets.php:144
+msgid "Added to your wishlist."
+msgstr ""
+
+#: includes/Frontend/Assets.php:145
+msgid "Removed from your wishlist."
+msgstr ""
+
+#: includes/Frontend/Assets.php:146
+msgid "Choose the product options first."
+msgstr ""
+
+#: includes/Frontend/Assets.php:147
+#: includes/Rest/PublicRoutes.php:155
+#: src/admin/components/Preview.js:427
+msgid "Please log in to use the wishlist."
+msgstr ""
+
+#: includes/Frontend/Assets.php:148
+#: src/admin/api.js:35
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/Frontend/Assets.php:149
+msgid "Remove from wishlist"
+msgstr ""
+
+#: includes/Frontend/Assets.php:151
+msgid "Added to your cart."
+msgstr ""
+
+#: includes/Frontend/Assets.php:152
+msgid "View cart"
+msgstr ""
+
+#: includes/Frontend/Assets.php:153
+msgid "Link copied."
+msgstr ""
+
+#: includes/Frontend/Assets.php:154
+msgid "Copy this link:"
+msgstr ""
+
+#. translators: 1: button text, e.g. "Add to wishlist", 2: product name.
+#. translators: 1: colour setting name, 2: current colour or a word like "Theme".
+#: includes/Frontend/Button.php:650
+#: src/admin/components/ColorControl.js:43
+#, php-format,js-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/Frontend/ShareLinks.php:26
+#: src/admin/options.js:91
+msgid "Copy link"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:115
+#: src/admin/options.js:54
+msgid "Image"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:117
+#: src/admin/options.js:62
+msgid "Price"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:118
+#: src/admin/options.js:65
+#: src/admin/tabs/Dashboard.js:49
+msgid "Stock"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:119
+#: src/admin/options.js:70
+msgid "Date added"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:120
+#: includes/Frontend/WishlistTable.php:304
+#: src/admin/components/Preview.js:157
+#: src/admin/components/Preview.js:219
+#: src/admin/components/Preview.js:276
+#: src/admin/options.js:75
+msgid "Add to cart"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:121
+#: src/admin/options.js:80
+msgid "Remove"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:233
+msgid "On backorder"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:240
+#: src/admin/components/Preview.js:267
+#: src/admin/components/WishlistsTable.js:168
+#: src/admin/tabs/Dashboard.js:89
+msgid "In stock"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:246
+#: src/admin/components/Preview.js:268
+#: src/admin/components/WishlistsTable.js:169
+#: src/admin/tabs/Dashboard.js:90
+msgid "Out of stock"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:311
+msgid "View product"
+msgstr ""
+
+#: includes/Frontend/WishlistTable.php:311
+msgid "Select options"
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:101
+msgid "Top products per page."
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:108
+msgid "Page of the top products."
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:130
+msgid "Limit results to pages matching this text."
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:149
+msgid "Wishlist ID."
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:177
+msgid "Wishlist ID, or part of a username, email or name."
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:238
+msgid "Wishlist IDs to delete."
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:432
+msgid "No settings to save."
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:525
+msgid "(no title)"
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:580
+msgid "This text cannot be empty."
+msgstr ""
+
+#: includes/Rest/AdminRoutes.php:607
+msgid "Choose an existing page."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:69
+msgid "Product ID. A variation ID is accepted too."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:75
+msgid "Variation ID, 0 for none."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:81
+msgid "List ID. 0 uses the visitor's default list."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:110
+msgid "Chosen variation attributes, e.g. {\"attribute_pa_size\":\"large\"}."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:191
+msgid "The wishlist could not be created. Please reload the page and try again."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:259
+msgid "This product is not in your wishlist."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:300
+msgid "This product cannot be bought right now."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:317
+msgid "The cart is not available."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:328
+msgid "The product could not be added to the cart."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:459
+msgid "Please choose the product options first."
+msgstr ""
+
+#: includes/Rest/PublicRoutes.php:545
+msgid "Too many wishlist changes. Please wait a minute and try again."
+msgstr ""
+
+#: templates/wishlist.php:33
+msgid "Please log in to see your wishlist."
+msgstr ""
+
+#: templates/wishlist.php:34
+msgid "Log in"
+msgstr ""
+
+#: templates/wishlist.php:43
+msgid "You are looking at a wishlist someone shared with you."
+msgstr ""
+
+#. translators: %s: product name.
+#: templates/wishlist.php:121
+#, php-format
+msgid "Remove %s from wishlist"
+msgstr ""
+
+#: templates/wishlist.php:158
+#: src/admin/components/WishlistsTable.js:136
+msgid "This wishlist is empty."
+msgstr ""
+
+#: templates/wishlist.php:160
+msgid "Your wishlist is empty. Tap the heart on a product to save it here."
+msgstr ""
+
+#: templates/wishlist.php:165
+msgid "Return to shop"
+msgstr ""
+
+#: src/admin/components/ColorControl.js:23
+msgid "Theme"
+msgstr ""
+
+#: src/admin/components/ColorControl.js:73
+msgid "Clear"
+msgstr ""
+
+#: src/admin/components/ColorControl.js:82
+msgid "Reset"
+msgstr ""
+
+#: src/admin/components/CopyCode.js:32
+msgid "Copied"
+msgstr ""
+
+#: src/admin/components/CopyCode.js:33
+msgid "Copy"
+msgstr ""
+
+#: src/admin/components/IconPicker.js:13
+#: src/admin/tabs/Settings.js:92
+#: src/admin/tabs/Settings.js:246
+msgid "Icon"
+msgstr ""
+
+#: src/admin/components/Pagination.js:25
+msgid "Previous page"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages.
+#: src/admin/components/Pagination.js:32
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: src/admin/components/Pagination.js:41
+msgid "Next page"
+msgstr ""
+
+#: src/admin/components/Preview.js:101
+msgid "Button states"
+msgstr ""
+
+#: src/admin/components/Preview.js:104
+msgid "Default"
+msgstr ""
+
+#: src/admin/components/Preview.js:108
+#: src/admin/tabs/Settings.js:319
+msgid "Hover"
+msgstr ""
+
+#: src/admin/components/Preview.js:112
+msgid "Added"
+msgstr ""
+
+#: src/admin/components/Preview.js:123
+#: src/admin/components/Preview.js:142
+#: src/admin/tabs/Settings.js:435
+msgid "Product page"
+msgstr ""
+
+#: src/admin/components/Preview.js:125
+msgid "Not added automatically on the product page. Place it with [kiwl_button] or the Wishlist Button block."
+msgstr ""
+
+#: src/admin/components/Preview.js:147
+#: src/admin/components/Preview.js:238
+msgid "Sample product"
+msgstr ""
+
+#: src/admin/components/Preview.js:172
+#: src/admin/components/Preview.js:188
+#: src/admin/tabs/Settings.js:472
+msgid "Shop grid"
+msgstr ""
+
+#: src/admin/components/Preview.js:174
+msgid "Not added automatically in the shop grid. Place it with [kiwl_button] or the Wishlist Button block."
+msgstr ""
+
+#: src/admin/components/Preview.js:241
+msgid "Today"
+msgstr ""
+
+#: src/admin/components/Preview.js:244
+msgid "Another product"
+msgstr ""
+
+#: src/admin/components/Preview.js:247
+msgid "Yesterday"
+msgstr ""
+
+#: src/admin/components/Preview.js:288
+#: src/admin/tabs/Help.js:41
+#: src/admin/tabs/Help.js:596
+#: src/admin/tabs/Settings.js:84
+#: src/admin/tabs/Settings.js:613
+msgid "Wishlist page"
+msgstr ""
+
+#: src/admin/components/Preview.js:341
+msgid "After Add to cart"
+msgstr ""
+
+#: src/admin/components/Preview.js:345
+msgid "The product leaves the wishlist."
+msgstr ""
+
+#: src/admin/components/Preview.js:349
+msgid "The product stays in the wishlist."
+msgstr ""
+
+#: src/admin/components/Preview.js:356
+msgid "The shopper goes to the cart page."
+msgstr ""
+
+#: src/admin/components/Preview.js:360
+msgid "The shopper stays on the wishlist page."
+msgstr ""
+
+#: src/admin/components/Preview.js:375
+msgid "Hidden"
+msgstr ""
+
+#: src/admin/components/Preview.js:396
+#: src/admin/tabs/Settings.js:754
+msgid "Header counter"
+msgstr ""
+
+#: src/admin/components/Preview.js:405
+msgid "Top: 3 saved products. Bottom: empty wishlist."
+msgstr ""
+
+#: src/admin/components/Preview.js:412
+msgid "Guest clicks the button"
+msgstr ""
+
+#: src/admin/components/Preview.js:423
+msgid "Saved to the wishlist. No account needed."
+msgstr ""
+
+#: src/admin/components/Preview.js:461
+msgid "Live preview"
+msgstr ""
+
+#: src/admin/components/Preview.js:463
+msgid "Updates as you edit"
+msgstr ""
+
+#. translators: %s: setting name, e.g. "Icon size".
+#: src/admin/components/RangeField.js:58
+#, js-format
+msgid "Reset %s to default"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:11
+msgid "Reset all settings?"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:17
+msgid "Every setting in all sections goes back to its default: button text, icon, colours, sizes, placement, table columns and options."
+msgstr ""
+
+#: src/admin/components/SaveBar.js:23
+msgid "Your wishlist page and the products shoppers saved stay as they are. Unsaved changes are lost."
+msgstr ""
+
+#: src/admin/components/SaveBar.js:35
+#: src/admin/components/WishlistsTable.js:203
+msgid "Cancel"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:45
+msgid "Reset settings"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:64
+msgid "All changes saved"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:67
+msgid "You have unsaved changes"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:69
+msgid "Settings saved"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:91
+msgid "Reset to defaults"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:100
+msgid "Discard"
+msgstr ""
+
+#: src/admin/components/SaveBar.js:109
+msgid "Save changes"
+msgstr ""
+
+#: src/admin/components/Skeleton.js:63
+msgid "Loading settings…"
+msgstr ""
+
+#: src/admin/components/Skeleton.js:109
+msgid "Loading stats…"
+msgstr ""
+
+#. translators: 1: column name, 2: new position, 3: number of columns.
+#: src/admin/components/SortableColumns.js:97
+#, js-format
+msgid "%1$s moved to position %2$d of %3$d."
+msgstr ""
+
+#: src/admin/components/SortableColumns.js:146
+msgid "Shown columns"
+msgstr ""
+
+#: src/admin/components/SortableColumns.js:152
+msgid "Drag to reorder. The top column shows first, on the left."
+msgstr ""
+
+#. translators: %s: column name.
+#: src/admin/components/SortableColumns.js:216
+#, js-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: column name.
+#: src/admin/components/SortableColumns.js:227
+#, js-format
+msgid "Move %s down"
+msgstr ""
+
+#: src/admin/components/SortableColumns.js:245
+msgid "At least one column must stay"
+msgstr ""
+
+#. translators: %s: column name.
+#: src/admin/components/SortableColumns.js:251
+#, js-format
+msgid "Hide %s"
+msgstr ""
+
+#: src/admin/components/SortableColumns.js:275
+msgid "Hidden columns"
+msgstr ""
+
+#: src/admin/components/SortableColumns.js:282
+msgid "Click to add a column at the end."
+msgstr ""
+
+#. translators: %s: column name.
+#: src/admin/components/SortableColumns.js:304
+#, js-format
+msgid "%s added as the last column."
+msgstr ""
+
+#: src/admin/components/SortableColumns.js:325
+msgid "All columns are shown."
+msgstr ""
+
+#: src/admin/components/Toasts.js:42
+msgid "Close"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:30
+msgid "All shoppers"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:31
+msgid "Customers"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:32
+#: src/admin/tabs/Settings.js:740
+msgid "Guests"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:63
+msgid "Guest"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:185
+msgid "Delete wishlists?"
+msgstr ""
+
+#. translators: %d: number of wishlists.
+#: src/admin/components/WishlistsTable.js:192
+#, js-format
+msgid "%d wishlist and its products will be deleted. Shoppers lose these saved products. This cannot be undone."
+msgid_plural "%d wishlists and their products will be deleted. Shoppers lose these saved products. This cannot be undone."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/components/WishlistsTable.js:212
+msgid "Delete"
+msgstr ""
+
+#. translators: %d: number of wishlists.
+#: src/admin/components/WishlistsTable.js:317
+#, js-format
+msgid "%d wishlist deleted."
+msgid_plural "%d wishlists deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/components/WishlistsTable.js:354
+msgid "Search wishlists"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:355
+msgid "Search by ID, name or email"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:367
+#: src/admin/components/WishlistsTable.js:443
+msgid "Shopper"
+msgstr ""
+
+#. translators: %d: number of selected wishlists.
+#: src/admin/components/WishlistsTable.js:384
+#, js-format
+msgid "Delete selected (%d)"
+msgstr ""
+
+#. translators: %d: number of wishlists.
+#: src/admin/components/WishlistsTable.js:393
+#, js-format
+msgid "%d wishlist"
+msgid_plural "%d wishlists"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/components/WishlistsTable.js:417
+msgid "Select all on this page"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:435
+msgid "ID"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:446
+msgid "Name"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:449
+msgid "Products"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:457
+msgid "Created"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:466
+#: src/admin/tabs/Help.js:837
+#: src/admin/tabs/Settings.js:708
+msgid "Actions"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:480
+msgid "No wishlists match."
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:484
+msgid "No wishlists yet"
+msgstr ""
+
+#. translators: %d: wishlist ID.
+#: src/admin/components/WishlistsTable.js:507
+#, js-format
+msgid "Select wishlist #%d"
+msgstr ""
+
+#. translators: %d: number of products.
+#: src/admin/components/WishlistsTable.js:550
+#, js-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date.
+#: src/admin/components/WishlistsTable.js:566
+#, js-format
+msgid "Last saved %s"
+msgstr ""
+
+#: src/admin/components/WishlistsTable.js:580
+msgid "View"
+msgstr ""
+
+#. translators: %d: wishlist ID.
+#: src/admin/components/WishlistsTable.js:592
+#, js-format
+msgid "Delete wishlist #%d"
+msgstr ""
+
+#: src/admin/options.js:8
+#: src/admin/tabs/Settings.js:783
+msgid "Icon and text"
+msgstr ""
+
+#: src/admin/options.js:9
+#: src/admin/tabs/Settings.js:774
+msgid "Icon only"
+msgstr ""
+
+#: src/admin/options.js:10
+msgid "Text only"
+msgstr ""
+
+#: src/admin/options.js:16
+msgid "After the product title"
+msgstr ""
+
+#: src/admin/options.js:20
+#: src/admin/options.js:43
+msgid "Before the Add to cart button"
+msgstr ""
+
+#: src/admin/options.js:24
+#: src/admin/options.js:47
+msgid "After the Add to cart button"
+msgstr ""
+
+#: src/admin/options.js:28
+msgid "After the product summary"
+msgstr ""
+
+#: src/admin/options.js:35
+msgid "On the image, top right"
+msgstr ""
+
+#: src/admin/options.js:39
+msgid "On the image, top left"
+msgstr ""
+
+#: src/admin/options.js:129
+msgid "The product to save. Leave out on a product page or in a product list."
+msgstr ""
+
+#: src/admin/options.js:133
+msgid "Product ID, e.g. 123"
+msgstr ""
+
+#: src/admin/options.js:141
+#: src/admin/options.js:149
+msgid "Any text"
+msgstr ""
+
+#: src/admin/options.js:153
+msgid "Icon and text, icon only or text only."
+msgstr ""
+
+#: src/admin/options.js:161
+msgid "The icon on the button. Use a built-in icon, a Dashicon, icon classes your theme loads (Font Awesome and the like), or the URL of an SVG or PNG file. You can also put an SVG between [kiwl_button] and [/kiwl_button]."
+msgstr ""
+
+#: src/admin/options.js:171
+msgid "File URL"
+msgstr ""
+
+#: src/admin/options.js:176
+msgid "Look like your theme's buttons."
+msgstr ""
+
+#: src/admin/options.js:187
+msgid "A star icon without text."
+msgstr ""
+
+#: src/admin/options.js:191
+msgid "A Dashicon."
+msgstr ""
+
+#: src/admin/options.js:195
+msgid "A Font Awesome icon. Shows only if your theme or a plugin loads Font Awesome."
+msgstr ""
+
+#: src/admin/options.js:202
+msgid "Your own texts."
+msgstr ""
+
+#: src/admin/options.js:206
+msgid "Product 123, with your theme's button look."
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:27
+msgid "No products saved yet"
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:30
+msgid "They show here once shoppers start using the wishlist."
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:51
+msgid "Saves"
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:150
+msgid "Saved products"
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:152
+msgid "Across all wishlists"
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:156
+msgid "Wishlists in use"
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:158
+msgid "Shoppers and guests with at least one product"
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:170
+msgid "Most saved products"
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:171
+msgid "Products shoppers save most. Variations count toward their product."
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:184
+msgid "Refresh"
+msgstr ""
+
+#. translators: %d: number of wishlists with products.
+#: src/admin/tabs/Dashboard.js:206
+#, js-format
+msgid "%d wishlist in use. Open to search, view or delete wishlists."
+msgid_plural "%d wishlists in use. Open to search, view or delete wishlists."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/tabs/Dashboard.js:214
+msgid "Wishlists"
+msgstr ""
+
+#: src/admin/tabs/Dashboard.js:215
+msgid "Every wishlist with its shopper and products. Open one to see its products, or delete lists you do not need."
+msgstr ""
+
+#: src/admin/tabs/Help.js:32
+#: src/admin/tabs/Help.js:419
+msgid "Getting started"
+msgstr ""
+
+#: src/admin/tabs/Help.js:35
+#: src/admin/tabs/Help.js:454
+msgid "Shortcodes and blocks"
+msgstr ""
+
+#: src/admin/tabs/Help.js:39
+#: src/admin/tabs/Help.js:549
+#: src/admin/tabs/Settings.js:79
+msgid "Where the button shows"
+msgstr ""
+
+#: src/admin/tabs/Help.js:42
+#: src/admin/tabs/Help.js:635
+msgid "Guests and accounts"
+msgstr ""
+
+#: src/admin/tabs/Help.js:44
+#: src/admin/tabs/Help.js:693
+msgid "Speed and caching"
+msgstr ""
+
+#: src/admin/tabs/Help.js:45
+#: src/admin/tabs/Help.js:719
+msgid "Change the look"
+msgstr ""
+
+#: src/admin/tabs/Help.js:46
+#: src/admin/tabs/Help.js:745
+msgid "Languages"
+msgstr ""
+
+#: src/admin/tabs/Help.js:47
+#: src/admin/tabs/Help.js:775
+msgid "Privacy and data"
+msgstr ""
+
+#: src/admin/tabs/Help.js:48
+#: src/admin/tabs/Help.js:809
+msgid "Troubleshooting"
+msgstr ""
+
+#: src/admin/tabs/Help.js:49
+#: src/admin/tabs/Help.js:825
+msgid "For developers"
+msgstr ""
+
+#: src/admin/tabs/Help.js:54
+msgid "Style the button"
+msgstr ""
+
+#: src/admin/tabs/Help.js:55
+msgid "The button shows on product pages and in the shop grid on its own. Pick its text, icon and colours."
+msgstr ""
+
+#: src/admin/tabs/Help.js:62
+msgid "Check the wishlist page"
+msgstr ""
+
+#: src/admin/tabs/Help.js:63
+msgid "A Wishlist page was created on activation. Choose another page, the table columns and the share link if you like."
+msgstr ""
+
+#: src/admin/tabs/Help.js:70
+msgid "Add the header counter"
+msgstr ""
+
+#: src/admin/tabs/Help.js:71
+msgid "Add the Wishlist Counter block or the [kiwl_counter] shortcode to your header."
+msgstr ""
+
+#: src/admin/tabs/Help.js:82
+msgid "Wishlist Button"
+msgstr ""
+
+#: src/admin/tabs/Help.js:83
+msgid "The add-to-wishlist button. On a product page or in a product list it saves that product. Options below."
+msgstr ""
+
+#: src/admin/tabs/Help.js:91
+msgid "The wishlist table with image, price, stock, Add to cart and share buttons. Put it on the wishlist page."
+msgstr ""
+
+#: src/admin/tabs/Help.js:98
+msgid "Wishlist Counter"
+msgstr ""
+
+#: src/admin/tabs/Help.js:99
+msgid "An icon with the number of saved products that links to the wishlist page. Put it in the header."
+msgstr ""
+
+#: src/admin/tabs/Help.js:106
+msgid "Wishlist Counter, with Text set in its side panel"
+msgstr ""
+
+#: src/admin/tabs/Help.js:110
+msgid "The counter with text next to the icon."
+msgstr ""
+
+#: src/admin/tabs/Help.js:118
+msgid "Button markup."
+msgstr ""
+
+#: src/admin/tabs/Help.js:121
+msgid "Header counter markup."
+msgstr ""
+
+#: src/admin/tabs/Help.js:125
+msgid "Share buttons on the wishlist page. Remove a key to hide a button."
+msgstr ""
+
+#: src/admin/tabs/Help.js:132
+msgid "Rows of the wishlist table."
+msgstr ""
+
+#: src/admin/tabs/Help.js:136
+msgid "Everything passed to the wishlist template."
+msgstr ""
+
+#: src/admin/tabs/Help.js:143
+msgid "The wishlist page ID, e.g. to return a translated page."
+msgstr ""
+
+#: src/admin/tabs/Help.js:150
+msgid "The visitor's saved products sent to the storefront script."
+msgstr ""
+
+#: src/admin/tabs/Help.js:157
+msgid "Settings passed to the storefront script (window.kiwlSettings)."
+msgstr ""
+
+#: src/admin/tabs/Help.js:164
+msgid "How long a guest wishlist lasts, in seconds. Default 30 days."
+msgstr ""
+
+#: src/admin/tabs/Help.js:171
+msgid "Wishlist changes one visitor may make per minute. Default 30; 0 turns the limit off."
+msgstr ""
+
+#: src/admin/tabs/Help.js:178
+msgid "Columns of the wishlist table. Gets whether it is the own list."
+msgstr ""
+
+#: src/admin/tabs/Help.js:185
+msgid "Extra CSS classes on the wishlist wrapper."
+msgstr ""
+
+#: src/admin/tabs/Help.js:189
+msgid "Settings that WPML and Polylang can translate."
+msgstr ""
+
+#: src/admin/tabs/Help.js:194
+msgid "Default settings."
+msgstr ""
+
+#: src/admin/tabs/Help.js:200
+msgid "A product was added to a wishlist."
+msgstr ""
+
+#: src/admin/tabs/Help.js:204
+msgid "A product was removed from a wishlist."
+msgstr ""
+
+#: src/admin/tabs/Help.js:208
+msgid "A wishlist was created."
+msgstr ""
+
+#: src/admin/tabs/Help.js:212
+msgid "A wishlist and its products were deleted."
+msgstr ""
+
+#: src/admin/tabs/Help.js:216
+msgid "A guest wishlist moved into a customer's account on login."
+msgstr ""
+
+#: src/admin/tabs/Help.js:223
+msgid "Runs on the wishlist page before the table."
+msgstr ""
+
+#: src/admin/tabs/Help.js:230
+msgid "Runs on the wishlist page after the table."
+msgstr ""
+
+#: src/admin/tabs/Help.js:234
+msgid "The settings were reset."
+msgstr ""
+
+#: src/admin/tabs/Help.js:238
+msgid "The plugin is loaded and WooCommerce is ready."
+msgstr ""
+
+#: src/admin/tabs/Help.js:247
+msgid "The button does not show on my products."
+msgstr ""
+
+#: src/admin/tabs/Help.js:251
+msgid "Check Settings > Placement: \"Add the button automatically\" must be on for the product page and the shop grid. Some page builders and custom templates skip the WooCommerce places the button uses; add the [kiwl_button] shortcode or the Wishlist Button block there instead."
+msgstr ""
+
+#: src/admin/tabs/Help.js:257
+msgid "The button does not change after I click it."
+msgstr ""
+
+#: src/admin/tabs/Help.js:261
+msgid "The page loads the visitor's saved products with a small request after the page shows. A plugin that delays or combines JavaScript can stop it; exclude \"kiwl-frontend\" from that plugin and clear its cache."
+msgstr ""
+
+#: src/admin/tabs/Help.js:267
+msgid "The wishlist page shows someone else's products."
+msgstr ""
+
+#: src/admin/tabs/Help.js:271
+msgid "The plugin tells caching plugins not to cache the wishlist page. If your host has its own page cache, exclude the wishlist page from it."
+msgstr ""
+
+#: src/admin/tabs/Help.js:277
+msgid "A Font Awesome icon does not show."
+msgstr ""
+
+#: src/admin/tabs/Help.js:278
+msgid "The plugin does not load Font Awesome. It shows only when your theme or another plugin loads it, and the class must match that version: Font Awesome 5 uses \"fas fa-heart\", version 6 uses \"fa-solid fa-heart\"."
+msgstr ""
+
+#: src/admin/tabs/Help.js:285
+msgid "My translated button text does not show."
+msgstr ""
+
+#: src/admin/tabs/Help.js:289
+msgid "Save the settings once so WPML finds the new texts, then translate them in WPML > String Translation or Polylang > Strings translations under \"Keyideas Wishlist\". Clear your page cache afterwards."
+msgstr ""
+
+#: src/admin/tabs/Help.js:295
+msgid "Guests see a login page when they click the button."
+msgstr ""
+
+#: src/admin/tabs/Help.js:299
+msgid "Guest wishlists are off. Turn on \"Guest wishlist\" in Settings > General."
+msgstr ""
+
+#: src/admin/tabs/Help.js:323
+#: src/admin/tabs/Help.js:501
+#: src/admin/tabs/Settings.js:561
+msgid "What it does"
+msgstr ""
+
+#: src/admin/tabs/Help.js:374
+#: src/admin/tabs/Help.js:440
+msgid "Open settings"
+msgstr ""
+
+#: src/admin/tabs/Help.js:398
+msgid "Copy link: shoppers copy the link of their wishlist and send it anywhere. Set the text before the button. A shared link shows a read-only copy of the list, hidden from search engines."
+msgstr ""
+
+#: src/admin/tabs/Help.js:408
+msgid "Help topics"
+msgstr ""
+
+#: src/admin/tabs/Help.js:420
+msgid "Three steps to a working wishlist."
+msgstr ""
+
+#: src/admin/tabs/Help.js:455
+msgid "Use a block in the block editor, or the shortcode anywhere else: page builders, widgets, custom templates."
+msgstr ""
+
+#: src/admin/tabs/Help.js:464
+msgid "Shortcode"
+msgstr ""
+
+#: src/admin/tabs/Help.js:467
+msgid "Block"
+msgstr ""
+
+#: src/admin/tabs/Help.js:470
+msgid "What it shows"
+msgstr ""
+
+#: src/admin/tabs/Help.js:487
+msgid "Button options"
+msgstr ""
+
+#: src/admin/tabs/Help.js:489
+msgid "[kiwl_button] takes these options. All are optional; leave one out and the button uses the settings. The Wishlist Button block has a Product ID option in its side panel."
+msgstr ""
+
+#: src/admin/tabs/Help.js:498
+#: src/admin/tabs/Settings.js:558
+msgid "Option"
+msgstr ""
+
+#: src/admin/tabs/Help.js:504
+#: src/admin/tabs/Settings.js:567
+msgid "Values"
+msgstr ""
+
+#: src/admin/tabs/Help.js:525
+#: src/admin/tabs/Settings.js:588
+msgid "Examples"
+msgstr ""
+
+#: src/admin/tabs/Help.js:538
+msgid "Your own SVG icon. Scripts and event attributes are removed."
+msgstr ""
+
+#: src/admin/tabs/Help.js:550
+msgid "Set in Settings > Placement, separately for the product page and the shop grid."
+msgstr ""
+
+#: src/admin/tabs/Help.js:557
+msgid "Product page: after the title, before or after the Add to cart button, or after the product summary. Out-of-stock products have no Add to cart button; the button then shows after the price."
+msgstr ""
+
+#: src/admin/tabs/Help.js:563
+msgid "Shop grid: as an icon on the product image (top right or top left), or before or after the Add to cart button. On the image, the icon moves below a sale badge in the same corner."
+msgstr ""
+
+#: src/admin/tabs/Help.js:569
+msgid "Variable products: on the product page the button waits until the shopper picks the options, then saves that exact variation. In the shop grid it saves the product."
+msgstr ""
+
+#: src/admin/tabs/Help.js:575
+msgid "Block themes and product blocks (Product Collection) get the button in the same places."
+msgstr ""
+
+#: src/admin/tabs/Help.js:581
+msgid "Turn off \"Add the button automatically\" to place the button only where you put the shortcode or block."
+msgstr ""
+
+#: src/admin/tabs/Help.js:589
+msgid "Open Placement settings"
+msgstr ""
+
+#: src/admin/tabs/Help.js:597
+msgid "The page with the [kiwl_wishlist] shortcode or the Wishlist block."
+msgstr ""
+
+#: src/admin/tabs/Help.js:604
+msgid "Columns: image, product, price, stock, date added, Add to cart and remove. Choose them and their order in Settings > Wishlist page. Variations show their options under the product name."
+msgstr ""
+
+#: src/admin/tabs/Help.js:610
+msgid "Add to cart puts the product in the cart with its saved options. If an option is missing, the shopper goes to the product page to pick it. Optional: remove the product from the wishlist after it goes to the cart, and go to the cart page."
+msgstr ""
+
+#: src/admin/tabs/Help.js:617
+msgid "An empty wishlist shows a message and a Return to shop button."
+msgstr ""
+
+#: src/admin/tabs/Help.js:625
+msgid "Open Wishlist page settings"
+msgstr ""
+
+#: src/admin/tabs/Help.js:639
+msgid "With \"Guest wishlist\" on, visitors can save products without an account. Their list is kept for 30 days in the browser."
+msgstr ""
+
+#: src/admin/tabs/Help.js:645
+msgid "When a guest logs in or registers, the products move to their account. Products already in the account are not added twice."
+msgstr ""
+
+#: src/admin/tabs/Help.js:651
+msgid "With \"Guest wishlist\" off, a guest who clicks the button goes to the login page."
+msgstr ""
+
+#: src/admin/tabs/Help.js:657
+msgid "Cookies, only for guests and only after they save a product: kiwl_guest (a random code that finds the list) and kiwl_has_list (tells the page a list exists). Neither holds a name or email."
+msgstr ""
+
+#: src/admin/tabs/Help.js:671
+msgid "Saved products and wishlists in use, and the 10 most saved products."
+msgstr ""
+
+#: src/admin/tabs/Help.js:677
+msgid "Wishlists table: every wishlist with its shopper (customer or guest), product count and dates. Search by ID, name or email, filter customers or guests, sort, and open a list to see its products."
+msgstr ""
+
+#: src/admin/tabs/Help.js:683
+msgid "Delete one wishlist with the trash icon, or tick several and delete them together. Deleted wishlists cannot be restored."
+msgstr ""
+
+#: src/admin/tabs/Help.js:697
+msgid "Scripts and styles load only on pages that show a button, a wishlist or a counter."
+msgstr ""
+
+#: src/admin/tabs/Help.js:703
+msgid "Product and shop pages stay cacheable: the button and counter fill in each visitor's saved products after the page loads."
+msgstr ""
+
+#: src/admin/tabs/Help.js:709
+msgid "The wishlist page is personal, so the plugin tells caching plugins (WP Super Cache, W3 Total Cache, WP Rocket, LiteSpeed Cache and others) not to cache it. Shared lists stay cacheable."
+msgstr ""
+
+#: src/admin/tabs/Help.js:723
+msgid "Settings > Button and Style: text, icon, colours, sizes, corners and border, with a live preview. \"Use the theme button style\" makes the button look like your theme's buttons."
+msgstr ""
+
+#: src/admin/tabs/Help.js:729
+msgid "Change the wishlist table: copy templates/wishlist.php from the plugin to yourtheme/keyideas-wishlist/wishlist.php and edit the copy. Keep the kiwl- classes and data-kiwl- attributes."
+msgstr ""
+
+#: src/admin/tabs/Help.js:735
+msgid "CSS classes: .kiwl-button (.is-added once saved), .kiwl-counter, .kiwl-wishlist, .kiwl-table, .kiwl-share."
+msgstr ""
+
+#: src/admin/tabs/Help.js:746
+msgid "Works with WPML and Polylang. Nothing to set up."
+msgstr ""
+
+#: src/admin/tabs/Help.js:753
+msgid "The texts you type in the settings (button text, share text and the others) show in WPML > String Translation and Polylang > Strings translations under \"Keyideas Wishlist\". Translate them there."
+msgstr ""
+
+#: src/admin/tabs/Help.js:759
+msgid "Translate the wishlist page with WPML or Polylang like any other page. Shoppers go to the page in their language; until it is published they see the original page."
+msgstr ""
+
+#: src/admin/tabs/Help.js:765
+msgid "The plugin's own texts come from WordPress.org language packs."
+msgstr ""
+
+#: src/admin/tabs/Help.js:779
+msgid "Tools > Export Personal Data and Erase Personal Data include customer wishlists."
+msgstr ""
+
+#: src/admin/tabs/Help.js:785
+msgid "Settings > Privacy has suggested text for your privacy policy."
+msgstr ""
+
+#: src/admin/tabs/Help.js:791
+msgid "Deleting the plugin keeps wishlists by default. Turn on \"Delete all data when the plugin is deleted\" in Settings > General to remove them, together with the settings; the wishlist page goes to the trash."
+msgstr ""
+
+#: src/admin/tabs/Help.js:797
+msgid "The plugin sends no data to other sites and loads no files from them."
+msgstr ""
+
+#: src/admin/tabs/Help.js:826
+msgid "Hooks, events and REST routes. Every name starts with kiwl."
+msgstr ""
+
+#: src/admin/tabs/Help.js:831
+msgid "Filters"
+msgstr ""
+
+#: src/admin/tabs/Help.js:834
+msgid "Filter"
+msgstr ""
+
+#: src/admin/tabs/Help.js:840
+msgid "Action"
+msgstr ""
+
+#: src/admin/tabs/Help.js:843
+msgid "JavaScript events"
+msgstr ""
+
+#: src/admin/tabs/Help.js:848
+msgid "Fired on document after the saved products change. event.detail holds the count and the items."
+msgstr ""
+
+#: src/admin/tabs/Help.js:855
+msgid "Dispatch it on document to load the saved products again, e.g. after AJAX filters."
+msgstr ""
+
+#: src/admin/tabs/Help.js:861
+msgid "Event"
+msgstr ""
+
+#: src/admin/tabs/Help.js:864
+msgid "REST routes"
+msgstr ""
+
+#: src/admin/tabs/Help.js:869
+msgid "The visitor's saved products."
+msgstr ""
+
+#: src/admin/tabs/Help.js:876
+msgid "Save a product (product_id, variation_id, attributes)."
+msgstr ""
+
+#: src/admin/tabs/Help.js:883
+msgid "Remove a product."
+msgstr ""
+
+#: src/admin/tabs/Help.js:887
+msgid "Add a saved product to the cart."
+msgstr ""
+
+#: src/admin/tabs/Help.js:893
+msgid "Route"
+msgstr ""
+
+#: src/admin/tabs/Help.js:896
+msgid "Logged-in users send the wp_rest nonce in the X-WP-Nonce header. Each visitor can change only their own list."
+msgstr ""
+
+#: src/admin/tabs/Help.js:904
+msgid "Need help?"
+msgstr ""
+
+#: src/admin/tabs/Help.js:905
+msgid "Ask your question in the support forum."
+msgstr ""
+
+#: src/admin/tabs/Help.js:911
+msgid "Support forum"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:60
+msgid "General"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:61
+msgid "Guests, counter and data"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:66
+msgid "Button"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:67
+msgid "Text, icon and display"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:72
+msgid "Style"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:73
+msgid "Colours, size and shape"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:78
+msgid "Placement"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:85
+msgid "Page, columns and sharing"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:97
+#: src/blocks/index.js:103
+msgid "Text"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:102
+msgid "Background"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:107
+msgid "Border"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:188
+msgid "Button text"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:189
+msgid "What shoppers read on the button."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:197
+msgid "Shown before the product is saved."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:213
+msgid "Already added"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:214
+msgid "Shown once the product is saved. It links to the wishlist page."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:229
+#: src/admin/tabs/Settings.js:237
+msgid "Display"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:230
+msgid "Icon only saves space in tight layouts."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:247
+msgid "The icon is filled once the product is in the wishlist. The header counter uses it too."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:259
+msgid "The button shows text only, so this icon is used for the header counter."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:276
+msgid "Theme style"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:277
+msgid "Match the buttons of your theme, or design your own below."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:284
+msgid "Use the theme button style"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:288
+msgid "The button looks like your theme’s buttons. Colours, corners and border below are not used."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:298
+msgid "Colours"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:299
+msgid "“Theme” uses your theme colours. “Same” keeps the normal colour on hover."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:309
+msgid "Button colours"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:313
+msgid "Element"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:316
+msgid "Normal"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:353
+msgid "hover"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:359
+msgid "Same"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:377
+msgid "Size and shape"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:378
+msgid "All sizes are in pixels."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:384
+msgid "Icon size"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:392
+msgid "Text size"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:393
+msgid "Leave empty to use the theme text size."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:405
+msgid "Corner radius"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:414
+msgid "Border width"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:415
+msgid "Shows only when a border colour is set."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:436
+msgid "The single product page."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:443
+#: src/admin/tabs/Settings.js:480
+msgid "Add the button automatically"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:447
+#: src/admin/tabs/Settings.js:484
+msgid "Turn off to place it yourself with the shortcode or block below."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:456
+#: src/admin/tabs/Settings.js:493
+msgid "Position"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:473
+msgid "Shop, category and tag pages, and product blocks."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:494
+msgid "On the image, the button shows as an icon."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:513
+msgid "Shortcode and block"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:514
+msgid "Place the button yourself, for example in a custom product template, a page builder or a landing page. It uses the settings above unless you change them with the shortcode options below."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:520
+msgid "On a product"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:521
+msgid "Inside a product page or a product loop. The button saves the current product."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:529
+msgid "For one product"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:530
+msgid "Anywhere else. Replace 123 with the product ID."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:538
+#: src/admin/tabs/Settings.js:792
+msgid "Block editor"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:539
+msgid "Add the \"Wishlist Button\" block. In a block theme, add it to the Single Product or Product Collection template."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:547
+msgid "Shortcode options"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:548
+msgid "All optional. Leave one out and the button uses the settings above."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:614
+msgid "The page must contain the [kiwl_wishlist] shortcode or the Wishlist block."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:621
+msgid "Page"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:629
+msgid "— Select a page —"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:650
+msgid "View page"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:657
+msgid "Table columns"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:658
+msgid "Choose the columns and their order. Keep at least one column."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:670
+msgid "Share"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:671
+msgid "Let shoppers send their wishlist to friends and family. The link shows a read-only copy."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:680
+msgid "Show share buttons"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:681
+msgid "Show Copy link button"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:688
+msgid "Share text"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:689
+msgid "Shown before the buttons. Leave empty to show only the buttons."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:711
+msgid "Remove after adding to cart"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:715
+msgid "A product leaves the wishlist once it is added to the cart from there."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:724
+msgid "Go to the cart"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:725
+msgid "Open the cart page after a product is added to the cart from the wishlist."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:743
+msgid "Wishlist for guests"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:744
+msgid "Visitors can save products without an account. The list moves to their account when they log in."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:755
+msgid "An icon with the number of saved products that links to the wishlist page. Put it in your header."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:762
+msgid "Show when the wishlist is empty"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:766
+msgid "Off hides the counter until the first product is saved."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:775
+msgid "The icon with the number on it."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:784
+msgid "Change \"Wishlist\" to any text you like."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:793
+msgid "Add the \"Wishlist Counter\" block. In a block theme, add it to the Header template part."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:803
+msgid "Data"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:808
+msgid "Delete all data when the plugin is deleted"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:812
+msgid "Removes every wishlist, the settings and the plugin tables. This cannot be undone."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:921
+msgid "Settings saved."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:927
+msgid "Settings were not saved."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:950
+msgid "All settings are back to their defaults."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:960
+msgid "Settings were not reset."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:980
+msgid "Settings sections"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:985
+#: src/admin/tabs/Settings.js:989
+msgid "Find a section"
+msgstr ""
+
+#: src/admin/tabs/Settings.js:1002
+msgid "No section found."
+msgstr ""
+
+#: src/admin/tabs/Settings.js:1013
+msgid "Basics"
+msgstr ""
+
+#: src/blocks/index.js:53
+msgid "Leave at 0 to use the product of the page or of the product list this block is in."
+msgstr ""
+
+#: src/blocks/index.js:101
+msgid "Counter"
+msgstr ""
+
+#: src/blocks/index.js:104
+msgid "Optional text next to the icon, e.g. \"Wishlist\"."
+msgstr ""
+
+#: blocks/button/block.json
+msgctxt "block title"
+msgid "Wishlist Button"
+msgstr ""
+
+#: blocks/button/block.json
+msgctxt "block description"
+msgid "The add-to-wishlist button. Inside a product page or a product list it saves that product; elsewhere pick a product."
+msgstr ""
+
+#: blocks/button/block.json
+#: blocks/counter/block.json
+#: blocks/wishlist/block.json
+msgctxt "block keyword"
+msgid "wishlist"
+msgstr ""
+
+#: blocks/button/block.json
+msgctxt "block keyword"
+msgid "favorite"
+msgstr ""
+
+#: blocks/button/block.json
+msgctxt "block keyword"
+msgid "save for later"
+msgstr ""
+
+#: blocks/counter/block.json
+msgctxt "block title"
+msgid "Wishlist Counter"
+msgstr ""
+
+#: blocks/counter/block.json
+msgctxt "block description"
+msgid "An icon with the number of saved products that links to the wishlist page. Put it in the header."
+msgstr ""
+
+#: blocks/counter/block.json
+msgctxt "block keyword"
+msgid "counter"
+msgstr ""
+
+#: blocks/counter/block.json
+msgctxt "block keyword"
+msgid "header"
+msgstr ""
+
+#: blocks/wishlist/block.json
+msgctxt "block title"
+msgid "Wishlist"
+msgstr ""
+
+#: blocks/wishlist/block.json
+msgctxt "block description"
+msgid "The shopper's wishlist table with image, price, stock, Add to cart and share buttons. Put it on the wishlist page."
+msgstr ""
+
+#: blocks/wishlist/block.json
+msgctxt "block keyword"
+msgid "favorites"
+msgstr ""
+
+#: blocks/wishlist/block.json
+msgctxt "block keyword"
+msgid "saved products"
+msgstr ""

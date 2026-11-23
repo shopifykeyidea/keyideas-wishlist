@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kiwl/wishlist",
+	"version": "0.1.0",
+	"title": "Wishlist",
+	"category": "woocommerce",
+	"icon": "list-view",
+	"description": "The shopper's wishlist table with image, price, stock, Add to cart and share buttons. Put it on the wishlist page.",
+	"keywords": [ "wishlist", "favorites", "saved products" ],
+	"textdomain": "keyideas-wishlist",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "kiwl-blocks-editor",
+	"editorStyle": [ "kiwl-frontend", "dashicons" ]
+}
