@@ -46,6 +46,8 @@ spl_autoload_register(
 	}
 );
 
+require_once KIWL_PLUGIN_PATH . 'includes/functions.php';
+
 register_activation_hook( __FILE__, array( 'KeyideasWishlist\\Core\\Activator', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'KeyideasWishlist\\Core\\Deactivator', 'deactivate' ) );
 

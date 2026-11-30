@@ -103,6 +103,36 @@ export function SettingsSkeleton() {
 	);
 }
 
+/**
+ * Products of one wishlist (Dashboard > Wishlists, opened row): same grid as
+ * the real list, image, name and variation, stock pill, date.
+ *
+ * @param {Object} props
+ * @param {number} props.rows Rows to draw.
+ */
+export function ListItemsSkeleton( { rows = 3 } ) {
+	return (
+		<ul
+			className="kiwl-list-items kiwl-skeleton"
+			role="status"
+			aria-busy="true"
+			aria-label={ __( 'Loading products…', 'keyideas-wishlist' ) }
+		>
+			{ Array.from( { length: rows }, ( _, index ) => (
+				<li key={ index }>
+					<Bone width={ 36 } height={ 36 } shape="box" />
+					<div className="kiwl-skeleton__stack">
+						<Bone width={ `${ 55 - ( index % 3 ) * 10 }%` } />
+						<Bone width="25%" height={ 10 } />
+					</div>
+					<Bone width={ 72 } height={ 20 } shape="box" />
+					<Bone width={ 80 } height={ 10 } />
+				</li>
+			) ) }
+		</ul>
+	);
+}
+
 export function DashboardSkeleton() {
 	return (
 		<Frame

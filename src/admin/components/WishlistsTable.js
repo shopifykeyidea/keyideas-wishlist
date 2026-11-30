@@ -15,7 +15,6 @@ import {
 	Modal,
 	SearchControl,
 	SelectControl,
-	Spinner,
 } from '@wordpress/components';
 import { useDebounce } from '@wordpress/compose';
 import { Fragment, useCallback, useEffect, useState } from '@wordpress/element';
@@ -24,6 +23,7 @@ import { addQueryArgs } from '@wordpress/url';
 
 import { errorMessage, restPath } from '../api';
 import Pagination, { PER_PAGE } from './Pagination';
+import { ListItemsSkeleton } from './Skeleton';
 import { showToast } from './Toasts';
 
 const OWNER_OPTIONS = [
@@ -111,7 +111,12 @@ function SortHeader( { label, field, query, onSort } ) {
 	);
 }
 
-function ListItems( { listId } ) {
+/**
+ * @param {Object} props
+ * @param {number} props.listId Wishlist ID.
+ * @param {number} props.count  Products in the list, sizes the skeleton.
+ */
+function ListItems( { listId, count = 0 } ) {
 	const [ items, setItems ] = useState( null );
 	const [ error, setError ] = useState( '' );
 	const [ page, setPage ] = useState( 1 );
@@ -127,7 +132,11 @@ function ListItems( { listId } ) {
 	}
 
 	if ( ! items ) {
-		return <Spinner />;
+		return (
+			<ListItemsSkeleton
+				rows={ Math.min( Math.max( count, 1 ), PER_PAGE ) }
+			/>
+		);
 	}
 
 	if ( ! items.length ) {
@@ -605,7 +614,10 @@ export default function WishlistsTable( { onChange } ) {
 									{ isOpen && (
 										<tr className="kiwl-lists__detail">
 											<td colSpan={ columns }>
-												<ListItems listId={ list.id } />
+												<ListItems
+													listId={ list.id }
+													count={ list.items }
+												/>
 											</td>
 										</tr>
 									) }

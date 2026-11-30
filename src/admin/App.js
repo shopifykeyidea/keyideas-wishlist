@@ -1,7 +1,6 @@
 /**
  * Admin shell: brand header with the main nav. The open tab is kept in the URL (?tab=).
  */
-import { Dashicon } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { addQueryArgs, getQueryArg, removeQueryArgs } from '@wordpress/url';
@@ -11,6 +10,29 @@ import Toasts from './components/Toasts';
 import Dashboard from './tabs/Dashboard';
 import Settings from './tabs/Settings';
 import Help from './tabs/Help';
+
+const SUPPORT_URL = 'https://wordpress.org/support/plugin/keyideas-wishlist/';
+
+function ExternalIcon() {
+	return (
+		<svg
+			width="13"
+			height="13"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path d="M14 4h6v6" />
+			<path d="M20 4l-9 9" />
+			<path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+		</svg>
+	);
+}
 
 const TABS = [
 	{
@@ -88,14 +110,46 @@ export default function App() {
 			<header className="kiwl-header">
 				<div className="kiwl-header__brand">
 					<span className="kiwl-header__logo">
-						<Icon name="heart" filled size={ 18 } />
+						<Icon name="heart" filled size={ 26 } />
 					</span>
-					<h1 className="kiwl-header__name">
-						{ __( 'Keyideas Wishlist', 'keyideas-wishlist' ) }
-					</h1>
-					{ version && (
-						<span className="kiwl-badge">{ `v${ version }` }</span>
-					) }
+					<div className="kiwl-header__title">
+						<div className="kiwl-header__name-row">
+							<h1 className="kiwl-header__name">
+								{ __(
+									'Keyideas Wishlist',
+									'keyideas-wishlist'
+								) }
+							</h1>
+							{ version && (
+								<span className="kiwl-header__version">
+									{ `v${ version }` }
+								</span>
+							) }
+						</div>
+						<p className="kiwl-header__tagline">
+							{ __(
+								'Wishlists that bring shoppers back to buy',
+								'keyideas-wishlist'
+							) }
+						</p>
+					</div>
+					<div className="kiwl-header__links">
+						<a
+							className="kiwl-header__link"
+							href={ SUPPORT_URL }
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{ __( 'Support', 'keyideas-wishlist' ) }
+							<ExternalIcon />
+							<span className="screen-reader-text">
+								{ __(
+									'(opens in a new tab)',
+									'keyideas-wishlist'
+								) }
+							</span>
+						</a>
+					</div>
 				</div>
 				<nav
 					className="kiwl-header__nav"
@@ -116,7 +170,6 @@ export default function App() {
 							}
 							onClick={ () => openTab( item.name ) }
 						>
-							<Dashicon icon={ item.icon } />
 							{ item.title }
 						</button>
 					) ) }
@@ -126,7 +179,6 @@ export default function App() {
 							className="kiwl-header__tab"
 							href={ item.url }
 						>
-							<Dashicon icon={ item.icon } />
 							{ item.title }
 						</a>
 					) ) }

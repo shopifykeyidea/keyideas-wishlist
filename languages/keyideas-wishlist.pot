@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T07:39:02+00:00\n"
+"POT-Creation-Date: 2026-11-30T08:49:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: keyideas-wishlist\n"
@@ -19,8 +19,8 @@ msgstr ""
 #: includes/Admin/AdminMenu.php:73
 #: includes/Admin/AdminMenu.php:74
 #: includes/Core/Privacy.php:232
-#: src/admin/App.js:94
-#: src/admin/App.js:102
+#: src/admin/App.js:118
+#: src/admin/App.js:156
 msgid "Keyideas Wishlist"
 msgstr ""
 
@@ -41,7 +41,7 @@ msgstr ""
 
 #: includes/Admin/AdminMenu.php:85
 #: includes/Admin/AdminMenu.php:86
-#: src/admin/App.js:18
+#: src/admin/App.js:40
 #: src/admin/tabs/Help.js:43
 #: src/admin/tabs/Help.js:667
 msgid "Dashboard"
@@ -49,12 +49,12 @@ msgstr ""
 
 #: includes/Admin/AdminMenu.php:111
 #: includes/Admin/AdminMenu.php:243
-#: src/admin/App.js:24
+#: src/admin/App.js:46
 msgid "Settings"
 msgstr ""
 
 #: includes/Admin/AdminMenu.php:112
-#: src/admin/App.js:30
+#: src/admin/App.js:52
 msgid "Help"
 msgstr ""
 
@@ -341,6 +341,7 @@ msgid "Choose the product options first."
 msgstr ""
 
 #: includes/Frontend/Assets.php:147
+#: includes/functions.php:48
 #: includes/Rest/PublicRoutes.php:155
 #: src/admin/components/Preview.js:427
 msgid "Please log in to use the wishlist."
@@ -373,7 +374,7 @@ msgstr ""
 
 #. translators: 1: button text, e.g. "Add to wishlist", 2: product name.
 #. translators: 1: colour setting name, 2: current colour or a word like "Theme".
-#: includes/Frontend/Button.php:650
+#: includes/Frontend/Button.php:702
 #: src/admin/components/ColorControl.js:43
 #, php-format,js-format
 msgid "%1$s: %2$s"
@@ -425,14 +426,14 @@ msgstr ""
 
 #: includes/Frontend/WishlistTable.php:240
 #: src/admin/components/Preview.js:267
-#: src/admin/components/WishlistsTable.js:168
+#: src/admin/components/WishlistsTable.js:177
 #: src/admin/tabs/Dashboard.js:89
 msgid "In stock"
 msgstr ""
 
 #: includes/Frontend/WishlistTable.php:246
 #: src/admin/components/Preview.js:268
-#: src/admin/components/WishlistsTable.js:169
+#: src/admin/components/WishlistsTable.js:178
 #: src/admin/tabs/Dashboard.js:90
 msgid "Out of stock"
 msgstr ""
@@ -443,6 +444,10 @@ msgstr ""
 
 #: includes/Frontend/WishlistTable.php:311
 msgid "Select options"
+msgstr ""
+
+#: includes/functions.php:42
+msgid "WooCommerce is not active."
 msgstr ""
 
 #: includes/Rest/AdminRoutes.php:101
@@ -548,7 +553,7 @@ msgid "Remove %s from wishlist"
 msgstr ""
 
 #: templates/wishlist.php:158
-#: src/admin/components/WishlistsTable.js:136
+#: src/admin/components/WishlistsTable.js:145
 msgid "This wishlist is empty."
 msgstr ""
 
@@ -558,6 +563,18 @@ msgstr ""
 
 #: templates/wishlist.php:165
 msgid "Return to shop"
+msgstr ""
+
+#: src/admin/App.js:130
+msgid "Wishlists that bring shoppers back to buy"
+msgstr ""
+
+#: src/admin/App.js:143
+msgid "Support"
+msgstr ""
+
+#: src/admin/App.js:146
+msgid "(opens in a new tab)"
 msgstr ""
 
 #: src/admin/components/ColorControl.js:23
@@ -730,7 +747,7 @@ msgid "Your wishlist page and the products shoppers saved stay as they are. Unsa
 msgstr ""
 
 #: src/admin/components/SaveBar.js:35
-#: src/admin/components/WishlistsTable.js:203
+#: src/admin/components/WishlistsTable.js:212
 msgid "Cancel"
 msgstr ""
 
@@ -766,7 +783,11 @@ msgstr ""
 msgid "Loading settings…"
 msgstr ""
 
-#: src/admin/components/Skeleton.js:109
+#: src/admin/components/Skeleton.js:119
+msgid "Loading products…"
+msgstr ""
+
+#: src/admin/components/Skeleton.js:139
 msgid "Loading stats…"
 msgstr ""
 
@@ -845,99 +866,99 @@ msgstr ""
 msgid "Guest"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:185
+#: src/admin/components/WishlistsTable.js:194
 msgid "Delete wishlists?"
 msgstr ""
 
 #. translators: %d: number of wishlists.
-#: src/admin/components/WishlistsTable.js:192
+#: src/admin/components/WishlistsTable.js:201
 #, js-format
 msgid "%d wishlist and its products will be deleted. Shoppers lose these saved products. This cannot be undone."
 msgid_plural "%d wishlists and their products will be deleted. Shoppers lose these saved products. This cannot be undone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/components/WishlistsTable.js:212
+#: src/admin/components/WishlistsTable.js:221
 msgid "Delete"
 msgstr ""
 
 #. translators: %d: number of wishlists.
-#: src/admin/components/WishlistsTable.js:317
+#: src/admin/components/WishlistsTable.js:326
 #, js-format
 msgid "%d wishlist deleted."
 msgid_plural "%d wishlists deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/components/WishlistsTable.js:354
+#: src/admin/components/WishlistsTable.js:363
 msgid "Search wishlists"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:355
+#: src/admin/components/WishlistsTable.js:364
 msgid "Search by ID, name or email"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:367
-#: src/admin/components/WishlistsTable.js:443
+#: src/admin/components/WishlistsTable.js:376
+#: src/admin/components/WishlistsTable.js:452
 msgid "Shopper"
 msgstr ""
 
 #. translators: %d: number of selected wishlists.
-#: src/admin/components/WishlistsTable.js:384
+#: src/admin/components/WishlistsTable.js:393
 #, js-format
 msgid "Delete selected (%d)"
 msgstr ""
 
 #. translators: %d: number of wishlists.
-#: src/admin/components/WishlistsTable.js:393
+#: src/admin/components/WishlistsTable.js:402
 #, js-format
 msgid "%d wishlist"
 msgid_plural "%d wishlists"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/components/WishlistsTable.js:417
+#: src/admin/components/WishlistsTable.js:426
 msgid "Select all on this page"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:435
+#: src/admin/components/WishlistsTable.js:444
 msgid "ID"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:446
+#: src/admin/components/WishlistsTable.js:455
 msgid "Name"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:449
+#: src/admin/components/WishlistsTable.js:458
 msgid "Products"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:457
+#: src/admin/components/WishlistsTable.js:466
 msgid "Created"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:466
+#: src/admin/components/WishlistsTable.js:475
 #: src/admin/tabs/Help.js:837
 #: src/admin/tabs/Settings.js:708
 msgid "Actions"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:480
+#: src/admin/components/WishlistsTable.js:489
 msgid "No wishlists match."
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:484
+#: src/admin/components/WishlistsTable.js:493
 msgid "No wishlists yet"
 msgstr ""
 
 #. translators: %d: wishlist ID.
-#: src/admin/components/WishlistsTable.js:507
+#: src/admin/components/WishlistsTable.js:516
 #, js-format
 msgid "Select wishlist #%d"
 msgstr ""
 
 #. translators: %d: number of products.
-#: src/admin/components/WishlistsTable.js:550
+#: src/admin/components/WishlistsTable.js:559
 #, js-format
 msgid "%d product"
 msgid_plural "%d products"
@@ -945,17 +966,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: date.
-#: src/admin/components/WishlistsTable.js:566
+#: src/admin/components/WishlistsTable.js:575
 #, js-format
 msgid "Last saved %s"
 msgstr ""
 
-#: src/admin/components/WishlistsTable.js:580
+#: src/admin/components/WishlistsTable.js:589
 msgid "View"
 msgstr ""
 
 #. translators: %d: wishlist ID.
-#: src/admin/components/WishlistsTable.js:592
+#: src/admin/components/WishlistsTable.js:601
 #, js-format
 msgid "Delete wishlist #%d"
 msgstr ""

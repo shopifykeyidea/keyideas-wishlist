@@ -76,7 +76,7 @@ class AdminMenu {
 			self::SLUG,
 			array( self::class, 'render' ),
 			'dashicons-heart',
-			58
+			58.5 // After the WooCommerce block (WooCommerce 55.5 … Marketing 58), before Appearance (60).
 		);
 
 		// Same slug as the parent, so it renames the automatic first item.

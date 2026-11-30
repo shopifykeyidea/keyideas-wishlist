@@ -309,7 +309,59 @@ class Button {
 
 		self::$single_done[ $product->get_id() ] = true;
 
-		echo self::get_html( $product, array( 'context' => 'single' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in get_html().
+		echo wp_kses( self::get_html( $product, array( 'context' => 'single' ) ), self::get_allowed_html() );
+	}
+
+	/**
+	 * Tags and attributes the button may hold when it is printed: post HTML plus
+	 * the button's own attributes and the SVG icon.
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	private static function get_allowed_html() {
+		static $allowed = null;
+
+		if ( null !== $allowed ) {
+			return $allowed;
+		}
+
+		$allowed = wp_kses_allowed_html( 'post' );
+
+		$allowed['button'] = array_merge(
+			isset( $allowed['button'] ) ? $allowed['button'] : array(),
+			array(
+				'type'          => true,
+				'class'         => true,
+				'title'         => true,
+				'data-*'        => true,
+				'aria-pressed'  => true,
+				'aria-disabled' => true,
+				'aria-label'    => true,
+			)
+		);
+
+		$allowed['svg'] = array(
+			'class'           => true,
+			'xmlns'           => true,
+			'viewbox'         => true,
+			'width'           => true,
+			'height'          => true,
+			'fill'            => true,
+			'stroke'          => true,
+			'stroke-width'    => true,
+			'stroke-linecap'  => true,
+			'stroke-linejoin' => true,
+			'aria-hidden'     => true,
+			'focusable'       => true,
+		);
+
+		$allowed['path'] = array(
+			'd'     => true,
+			'class' => true,
+			'fill'  => true,
+		);
+
+		return $allowed;
 	}
 
 	/**
@@ -332,7 +384,7 @@ class Button {
 		);
 
 		if ( '' !== $overlay ) {
-			echo self::get_html( $product, $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in get_html().
+			echo wp_kses( self::get_html( $product, $args ), self::get_allowed_html() );
 			return;
 		}
 
@@ -340,7 +392,7 @@ class Button {
 		printf(
 			'<div class="kiwl-loop-placement %1$s">%2$s</div>',
 			'before_add_to_cart' === $position ? 'is-before' : 'is-after',
-			self::get_html( $product, $args ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in get_html().
+			wp_kses( self::get_html( $product, $args ), self::get_allowed_html() )
 		);
 	}
 

@@ -176,11 +176,11 @@ $kiwl_button_class = trim( 'button ' . ( function_exists( 'wc_wp_theme_get_eleme
 					<li class="kiwl-share__item is-<?php echo esc_attr( $kiwl_network ); ?>"<?php echo 'native-share' === $kiwl_link['action'] ? ' hidden' : ''; ?>>
 						<?php if ( '' !== $kiwl_link['action'] ) : ?>
 							<button type="button" class="kiwl-share__link is-<?php echo esc_attr( $kiwl_network ); ?>" data-kiwl-action="<?php echo esc_attr( $kiwl_link['action'] ); ?>" data-url="<?php echo esc_url( $kiwl_link['url'] ); ?>" aria-label="<?php echo esc_attr( $kiwl_link['label'] ); ?>" title="<?php echo esc_attr( $kiwl_link['label'] ); ?>">
-								<?php echo \KeyideasWishlist\Frontend\ShareLinks::icon( $kiwl_link['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in ShareLinks::icon(). ?>
+								<?php echo wp_kses_post( \KeyideasWishlist\Frontend\ShareLinks::icon( $kiwl_link['icon'] ) ); ?>
 							</button>
 						<?php else : ?>
 							<a class="kiwl-share__link is-<?php echo esc_attr( $kiwl_network ); ?>" href="<?php echo esc_url( $kiwl_link['url'], array( 'https', 'mailto' ) ); ?>"<?php echo 0 === strpos( $kiwl_link['url'], 'mailto:' ) ? '' : ' target="_blank" rel="noopener noreferrer"'; ?> aria-label="<?php echo esc_attr( $kiwl_link['label'] ); ?>" title="<?php echo esc_attr( $kiwl_link['label'] ); ?>">
-								<?php echo \KeyideasWishlist\Frontend\ShareLinks::icon( $kiwl_link['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in ShareLinks::icon(). ?>
+								<?php echo wp_kses_post( \KeyideasWishlist\Frontend\ShareLinks::icon( $kiwl_link['icon'] ) ); ?>
 							</a>
 						<?php endif; ?>
 					</li>

@@ -28,43 +28,180 @@ $warning: #dba617;
 	}
 }
 
+// Header: dark brand strip on top, white tab bar under it
+// (same look as the Keyideas Universal Filter & Search app header).
+$header-ink: #303030;
+$header-muted: #5c5c5c;
+$header-border: #d4d4d4;
+
 .kiwl-header {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px 24px;
-	min-height: 64px;
-	padding: 0 8px 0 20px;
-	background: $surface;
-	border: 1px solid $border;
-	border-radius: $radius;
-	box-shadow: $shadow;
+	margin-bottom: 8px;
 }
 
 .kiwl-header__brand {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 10px;
+	gap: 14px;
+	padding: 16px 22px;
+	border-radius: 16px 16px 0 0;
+	background:
+		radial-gradient(120% 140% at 0% 0%, rgba(108, 92, 231, 0.35) 0%, transparent 60%),
+		linear-gradient(135deg, #1d1838 0%, #2c2553 100%);
+	color: #d9d6ee;
+
+	&:only-child {
+		border-radius: 16px;
+	}
 }
 
 .kiwl-header__logo {
 	display: inline-flex;
+	flex: 0 0 48px;
 	align-items: center;
 	justify-content: center;
-	width: 34px;
-	height: 34px;
-	border-radius: 8px;
-	background: #fdecef;
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 	color: #e2264d;
+}
+
+.kiwl-header__title {
+	flex: 1 1 240px;
+	min-width: 0;
+}
+
+.kiwl-header__name-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
 }
 
 .kiwl-admin .kiwl-header__name {
 	margin: 0;
 	padding: 0;
-	font-size: 17px;
-	font-weight: 600;
+	color: #fff;
+	font-size: 18px;
+	font-weight: 700;
 	line-height: 1.3;
+}
+
+.kiwl-header__version {
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.kiwl-admin .kiwl-header__tagline {
+	margin: 2px 0 0;
+	color: #d9d6ee;
+	font-size: 12px;
+}
+
+.kiwl-header__links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.kiwl-header__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 12px;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 8px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 500;
+	text-decoration: none;
+
+	svg {
+		flex-shrink: 0;
+	}
+
+	&:hover,
+	&:focus {
+		border-color: #fff;
+		background: rgba(255, 255, 255, 0.1);
+		color: #fff;
+		box-shadow: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+}
+
+.kiwl-header__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0 14px;
+	border: 1px solid $header-border;
+	border-top: 0;
+	border-radius: 0 0 16px 16px;
+	background: $surface;
+}
+
+.kiwl-header__tab {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 14px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	background: none;
+	color: $header-muted;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+
+	&:hover,
+	&:focus {
+		border-bottom-color: $header-border;
+		color: $header-ink;
+		box-shadow: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $header-ink;
+		outline-offset: -2px;
+	}
+
+	&.is-active {
+		border-bottom-color: $header-ink;
+		color: $header-ink;
+		font-weight: 600;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.kiwl-header__brand {
+		padding: 14px 16px;
+	}
+
+	.kiwl-header__nav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding: 0 6px;
+	}
+
+	.kiwl-header__tab {
+		flex: 0 0 auto;
+	}
 }
 
 .kiwl-badge {
@@ -74,67 +211,6 @@ $warning: #dba617;
 	color: $muted;
 	font-size: 11px;
 	font-weight: 500;
-}
-
-.kiwl-header__nav {
-	display: flex;
-	align-self: stretch;
-	gap: 4px;
-}
-
-.kiwl-header__tab {
-	position: relative;
-	display: inline-flex;
-	text-decoration: none;
-	align-items: center;
-	gap: 6px;
-	padding: 0 14px;
-	border: 0;
-	background: none;
-	color: $muted;
-	font-size: 13px;
-	font-weight: 500;
-	cursor: pointer;
-
-	.dashicon {
-		width: 16px;
-		height: 16px;
-		font-size: 16px;
-	}
-
-	&::after {
-		content: "";
-		position: absolute;
-		right: 10px;
-		bottom: -1px;
-		left: 10px;
-		height: 2px;
-		border-radius: 2px 2px 0 0;
-		background: transparent;
-	}
-
-	&:hover {
-		color: $text;
-	}
-
-	// Link tabs (extra header links): no WordPress link focus shadow.
-	&:focus {
-		box-shadow: none;
-	}
-
-	&:focus-visible {
-		border-radius: 6px;
-		outline: 2px solid $accent;
-		outline-offset: -6px;
-	}
-
-	&.is-active {
-		color: $accent;
-
-		&::after {
-			background: $accent;
-		}
-	}
 }
 
 .kiwl-admin .wp-header-end {
