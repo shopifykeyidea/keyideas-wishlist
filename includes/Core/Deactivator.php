@@ -7,6 +7,8 @@
 
 namespace KeyideasWishlist\Core;
 
+use KeyideasWishlist\Data\GuestCleanup;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -17,11 +19,29 @@ class Deactivator {
 	/**
 	 * Deactivate the plugin.
 	 *
+	 * @param bool $network_wide Whether it is deactivated for the whole network.
 	 * @return void
 	 */
-	public static function deactivate() {
+	public static function deactivate( $network_wide = false ) {
+		if ( is_multisite() && $network_wide ) {
+			$site_ids = get_sites(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			);
+
+			foreach ( $site_ids as $site_id ) {
+				switch_to_blog( $site_id );
+				GuestCleanup::unschedule();
+				restore_current_blog();
+			}
+		} else {
+			GuestCleanup::unschedule();
+		}
+
 		/**
-		 * Fires when Keyideas Wishlist is deactivated. Scheduled events get cleared here once they exist.
+		 * Fires when Keyideas Wishlist is deactivated.
 		 */
 		do_action( 'kiwl_deactivated' );
 	}

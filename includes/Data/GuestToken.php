@@ -59,7 +59,7 @@ class GuestToken {
 
 		$token = bin2hex( random_bytes( 16 ) );
 
-		$expires = time() + self::lifetime();
+		$expires = self::expiry();
 
 		if ( ! self::send_cookie( $token, $expires ) ) {
 			return '';
@@ -83,7 +83,7 @@ class GuestToken {
 			return;
 		}
 
-		if ( self::send_cookie( '1', time() + self::lifetime(), self::HINT_COOKIE, false ) ) {
+		if ( self::send_cookie( '1', self::expiry(), self::HINT_COOKIE, false ) ) {
 			$_COOKIE[ self::HINT_COOKIE ] = '1';
 		}
 	}
@@ -114,13 +114,24 @@ class GuestToken {
 	 *
 	 * @return int
 	 */
-	private static function lifetime() {
+	public static function lifetime() {
 		/**
 		 * Filters how long a guest wishlist cookie lives.
 		 *
 		 * @param int $seconds Lifetime in seconds. Default 30 days.
 		 */
 		return (int) apply_filters( 'kiwl_guest_cookie_lifetime', 30 * DAY_IN_SECONDS );
+	}
+
+	/**
+	 * Expiration timestamp, or zero for a session cookie.
+	 *
+	 * @return int
+	 */
+	private static function expiry() {
+		$lifetime = self::lifetime();
+
+		return $lifetime > 0 ? time() + $lifetime : 0;
 	}
 
 	/**

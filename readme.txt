@@ -1,6 +1,6 @@
 === Keyideas Wishlist ===
 Contributors: keyideas
-Tags: wishlist, woocommerce wishlist, woocommerce, save for later, favorites
+Tags: wishlist, woocommerce wishlist, woocommerce, favorites
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -14,7 +14,7 @@ Let WooCommerce shoppers save products to a wishlist, with guest lists, a wishli
 
 Keyideas Wishlist adds a heart button to your WooCommerce products. Shoppers save the products they like, come back later and buy them.
 
-It is light and fast. Scripts load only on pages that show a wishlist button, and pages stay cacheable for visitors who never use the wishlist.
+The plugin loads storefront assets on WooCommerce catalog and product pages and on the wishlist page. Other pages load the assets when they show a wishlist button, list, or counter.
 
 = Features =
 
@@ -29,7 +29,6 @@ Everything below is free, with no limits on products, shoppers or wishlists.
 * **Design settings:** button text, icon, colours, size, corner radius and position, with a live preview. Or use your theme's button style.
 * **Blocks and shortcodes** for custom layouts: `[kiwl_button]`, `[kiwl_wishlist]` and `[kiwl_counter]`. Works with classic and block themes.
 * **Dashboard:** total saved products, your most wished-for products, and a list of all wishlists that you can search, open and delete.
-* **Fast and cache-friendly:** scripts load only where a wishlist button shows.
 * **Privacy tools:** works with the WordPress personal data export and erase tools.
 * **Multilingual:** works with WPML and Polylang. Translate the button and share texts, and use a translated wishlist page.
 * **Theme templates:** copy `templates/wishlist.php` to `yourtheme/keyideas-wishlist/wishlist.php` to change the wishlist page markup.
@@ -58,9 +57,9 @@ Pro uses the same settings and data, so nothing is lost when you switch between 
 
 = Source code =
 
-The JavaScript files in the `build` folder are compiled. The human-readable source and build steps are on GitHub: https://github.com/shopifykeyidea/keyideas-wishlist
+The compiled JavaScript and CSS are in `build/`. The WordPress.org ZIP includes matching human-readable JavaScript and styles in `src/` and build dependencies in `package.json` and `package-lock.json`.
 
-To rebuild, run `npm install` and then `npm run build`.
+To rebuild, run `npm ci` and then `npm run build`.
 
 == Installation ==
 
@@ -74,7 +73,7 @@ To rebuild, run `npm install` and then `npm run build`.
 
 = Do shoppers need an account? =
 
-No. Guests can use the wishlist when "Guest wishlist" is on in the settings. Their list is kept in the browser with a cookie for 30 days. When they log in, the products move to their account.
+No. Guests can use the wishlist when "Guest wishlist" is on in the settings. The wishlist is stored in the site database. A cookie identifies the guest wishlist for 30 days. A daily task removes expired guest lists. When guests log in, their products move to their account.
 
 = Where is the wishlist page? =
 
@@ -86,7 +85,7 @@ Yes. When a shopper saves a variable product, the chosen variation and its optio
 
 = Does it work with page caching? =
 
-Yes. The plugin sets no cookie until a guest saves the first product, so cached pages stay the same for other visitors.
+Catalog pages can be cached. Pages that render wishlist details and the personalized wishlist API are sent with private, no-store cache headers.
 
 = Does it work with block themes? =
 

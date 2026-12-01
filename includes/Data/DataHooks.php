@@ -99,7 +99,8 @@ class DataHooks {
 	}
 
 	/**
-	 * Merge the current guest list into a user and drop the cookie.
+	 * Merge the current guest list into a user and drop the cookie. After a
+	 * failure the cookie stays, so the next page view tries again.
 	 *
 	 * @param int $user_id User ID.
 	 * @return void
@@ -111,7 +112,10 @@ class DataHooks {
 			return;
 		}
 
-		Lists::merge_guest_into_user( $token, $user_id );
+		if ( is_wp_error( Lists::merge_guest_into_user( $token, $user_id ) ) ) {
+			return;
+		}
+
 		GuestToken::clear();
 	}
 }

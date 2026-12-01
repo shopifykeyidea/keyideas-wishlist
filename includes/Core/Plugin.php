@@ -43,6 +43,7 @@ class Plugin {
 		}
 
 		\KeyideasWishlist\Data\DataHooks::register();
+		\KeyideasWishlist\Data\GuestCleanup::register();
 		Privacy::register();
 		Translations::register();
 		\KeyideasWishlist\Data\Share::register();

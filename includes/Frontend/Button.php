@@ -405,8 +405,8 @@ class Button {
 	 * - display     icon_text, icon or text.
 	 * - icon        One of the button icons (heart, star, bookmark, ...), a Dashicon
 	 *               (dashicons-star-filled), icon font classes the theme loads
-	 *               (fa-solid fa-heart), or the URL of an SVG/PNG file (a file on this
-	 *               site takes the icon colour; one from another site keeps its own).
+	 *               (fa-solid fa-heart), or the URL of an SVG/PNG file on this site
+	 *               (it takes the icon colour). Files from other sites are ignored.
 	 *               An SVG between [kiwl_button] and [/kiwl_button] works too.
 	 * - theme_style yes or no: look like the theme's buttons.
 	 *
@@ -513,16 +513,16 @@ class Button {
 				return '';
 			}
 
-			// A file on this site: a mask in the icon colour, so it changes colour like the built-in
-			// icons. Browsers load mask images from other sites only with CORS headers, so files
-			// from elsewhere show as a plain image in their own colours.
+			// Only files on this site: the plugin loads nothing from other sites.
 			$host = wp_parse_url( $url, PHP_URL_HOST );
+			$home = wp_parse_url( home_url(), PHP_URL_HOST );
 
-			if ( ! $host || wp_parse_url( home_url(), PHP_URL_HOST ) === $host ) {
-				return sprintf( '<span class="kiwl-icon-mask" style="%s" aria-hidden="true"></span>', esc_attr( '--kiwl-mask:url("' . $url . '")' ) );
+			if ( false === $host || ( $host && strtolower( $host ) !== strtolower( (string) $home ) ) ) {
+				return '';
 			}
 
-			return sprintf( '<img class="kiwl-icon-img" src="%s" alt="" aria-hidden="true" />', $url );
+			// A mask in the icon colour, so it changes colour like the built-in icons.
+			return sprintf( '<span class="kiwl-icon-mask" style="%s" aria-hidden="true"></span>', esc_attr( '--kiwl-mask:url("' . $url . '")' ) );
 		}
 
 		// Icon font classes the theme or another plugin loads (Font Awesome and the like).
@@ -608,7 +608,10 @@ class Button {
 
 		$svg = trim( wp_kses( $content, $allowed ) );
 
-		// Text left over from removed tags (e.g. a <script> body) has no place in an icon.
+		// No url() values: they could load a file from another site, and an icon needs none.
+		$svg = preg_replace( '/\s[a-z-]+\s*=\s*(?:"[^"]*url\s*\([^"]*"|\'[^\']*url\s*\([^\']*\')/i', '', $svg );
+
+		// Text left over from removed tags (e.g. the body of a script tag) has no place in an icon.
 		$svg = preg_replace( '/>[^<]*[^<\s][^<]*</', '><', $svg );
 
 		if ( 0 !== stripos( $svg, '<svg' ) ) {
@@ -652,6 +655,11 @@ class Button {
 		if ( $product->is_type( 'variation' ) ) {
 			$variation_id = $product_id;
 			$product_id   = $product->get_parent_id();
+		}
+
+		// Cannot be saved until the visitor enters the password.
+		if ( post_password_required( $product_id ) ) {
+			return '';
 		}
 
 		// Each value: the argument when given (shortcode), else the setting.

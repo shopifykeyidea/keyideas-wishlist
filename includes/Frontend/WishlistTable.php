@@ -8,6 +8,7 @@
 namespace KeyideasWishlist\Frontend;
 
 use KeyideasWishlist\Core\Settings;
+use KeyideasWishlist\Data\GuestToken;
 use KeyideasWishlist\Data\Items;
 use KeyideasWishlist\Data\Lists;
 use KeyideasWishlist\Data\Share;
@@ -16,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Renders the visitor's own list, or a shared list read-only (?kiwl_share=).
+ * A share link looks the same for everyone, its owner included. One that does
+ * not work shows a message, never the visitor's own list.
  *
  * Markup lives in templates/wishlist.php. A theme can copy it to
  * yourtheme/keyideas-wishlist/wishlist.php and change it.
@@ -39,12 +42,18 @@ class WishlistTable {
 	public static function shortcode() {
 		Assets::enqueue();
 
-		$shared  = Share::get_requested_list();
-		$own_id  = Lists::get_current_list_id( false );
-		$is_own  = ! $shared || (int) $shared->id === $own_id;
-		$list_id = $is_own ? $own_id : (int) $shared->id;
+		$is_safe = WishlistPage::disable_caching();
+		$is_own  = ! Share::is_share_request();
+		$shared  = $is_own ? null : Share::get_requested_list();
+
+		// Too late for the no-store headers: do not print a guest's list into a page a cache may keep.
+		if ( $is_own && ! $is_safe && '' !== GuestToken::get() ) {
+			return self::get_link_html();
+		}
 
 		if ( $is_own ) {
+			$list_id = Lists::get_current_list_id( false );
+
 			/**
 			 * Filters which of the visitor's lists the wishlist page shows.
 			 * A returned list must belong to the visitor; anything else falls back to the default list.
@@ -56,6 +65,8 @@ class WishlistTable {
 			if ( $requested && $requested !== $list_id && Lists::is_owned_by_current_visitor( Lists::get( $requested ) ) ) {
 				$list_id = $requested;
 			}
+		} else {
+			$list_id = $shared ? (int) $shared->id : 0;
 		}
 
 		$needs_login = $is_own && ! is_user_logged_in() && ! Settings::get( 'guest_enabled' );
@@ -64,15 +75,16 @@ class WishlistTable {
 		$columns = self::get_columns( $is_own );
 
 		$args = array(
-			'list_id'     => $list_id,
-			'rows'        => $rows,
-			'columns'     => $columns,
-			'is_own'      => $is_own,
-			'is_shared'   => ! $is_own,
-			'needs_login' => $needs_login,
-			'login_url'   => wc_get_page_permalink( 'myaccount' ),
-			'shop_url'    => wc_get_page_permalink( 'shop' ),
-			'share_url'   => $is_own && $rows ? Share::get_url( $list_id ) : '',
+			'list_id'        => $list_id,
+			'rows'           => $rows,
+			'columns'        => $columns,
+			'is_own'         => $is_own,
+			'is_shared'      => ! $is_own,
+			'is_unavailable' => ! $is_own && ! $shared,
+			'needs_login'    => $needs_login,
+			'login_url'      => wc_get_page_permalink( 'myaccount' ),
+			'shop_url'       => wc_get_page_permalink( 'shop' ),
+			'share_url'      => $is_own && $rows ? Share::get_url( $list_id ) : '',
 		);
 
 		$args['share_links'] = '' !== $args['share_url'] ? ShareLinks::get( $args['share_url'] ) : array();
@@ -102,6 +114,21 @@ class WishlistTable {
 		wc_get_template( 'wishlist.php', $args, 'keyideas-wishlist/', KIWL_PLUGIN_PATH . 'templates/' );
 
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Link to the wishlist page, shown where the list itself cannot be.
+	 *
+	 * @return string Escaped HTML.
+	 */
+	private static function get_link_html() {
+		$url = WishlistPage::get_url();
+
+		return '' === $url ? '' : sprintf(
+			'<div class="kiwl-wishlist"><p class="kiwl-wishlist__message"><a href="%s">%s</a></p></div>',
+			esc_url( $url ),
+			esc_html__( 'View wishlist', 'keyideas-wishlist' )
+		);
 	}
 
 	/**
@@ -164,6 +191,24 @@ class WishlistTable {
 				continue;
 			}
 
+			// A disabled variation stays in the owner's list, so they can remove it, but is not shown to others.
+			if ( ! $is_own && 'publish' !== $product->get_status() ) {
+				continue;
+			}
+
+			$locked = post_password_required( $product_id );
+
+			// A shared list never shows a password protected product, even to someone who knows the password.
+			if ( ! $is_own && ( $locked || '' !== (string) get_post_field( 'post_password', $product_id, 'raw' ) ) ) {
+				continue;
+			}
+
+			// Protected after it was saved: keep the row, so the owner can remove it, without the details.
+			if ( $locked ) {
+				$rows[] = self::get_locked_row( $parent, $product, $variation_id, $item->added_at );
+				continue;
+			}
+
 			$attributes = $variation_id ? self::merge_attributes( $product, $item->attributes ) : array();
 			$url        = $parent->get_permalink();
 
@@ -195,6 +240,41 @@ class WishlistTable {
 		 * @param bool  $is_own  Whether the visitor owns the list.
 		 */
 		return apply_filters( 'kiwl_wishlist_rows', $rows, $list_id, $is_own );
+	}
+
+	/**
+	 * Row of a product whose password the owner of the list has not entered: name and link only.
+	 *
+	 * @param \WC_Product $parent_product Parent product.
+	 * @param \WC_Product $product        Product or variation.
+	 * @param int         $variation_id   Variation ID, 0 for none.
+	 * @param string      $added_at       UTC date (Y-m-d H:i:s).
+	 * @return array<string, mixed>
+	 */
+	private static function get_locked_row( $parent_product, $product, $variation_id, $added_at ) {
+		$url = $parent_product->get_permalink();
+
+		return array(
+			'product_id'   => $parent_product->get_id(),
+			'variation_id' => $variation_id,
+			'product'      => $product,
+			'name'         => $parent_product->get_name(),
+			'variation'    => '',
+			'url'          => $url,
+			'image'        => wc_placeholder_img( 'woocommerce_thumbnail' ),
+			'price'        => '',
+			'stock'        => array(
+				'status' => 'locked',
+				'label'  => '',
+			),
+			'date'         => self::format_date( $added_at ),
+			'cart'         => array(
+				'type'  => 'link',
+				'label' => __( 'View product', 'keyideas-wishlist' ),
+				'url'   => $url,
+			),
+			'can_add'      => false,
+		);
 	}
 
 	/**

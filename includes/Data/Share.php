@@ -53,11 +53,11 @@ class Share {
 	 * @return array
 	 */
 	public static function add_noindex( $robots ) {
-		$key = self::get_requested_key();
-
-		if ( '' === $key ) {
+		if ( ! self::is_share_request() ) {
 			return $robots;
 		}
+
+		$key = self::get_requested_key();
 
 		/**
 		 * Filters whether a shared list page is kept out of search engines.
@@ -108,6 +108,20 @@ class Share {
 		 * @param object $list List row.
 		 */
 		return (string) apply_filters( 'kiwl_share_url', $url, $list );
+	}
+
+	/**
+	 * Whether the current request is a share link, valid or not. Such a request
+	 * never shows the visitor's own list.
+	 *
+	 * @return bool
+	 */
+	public static function is_share_request() {
+		if ( isset( $_GET[ self::QUERY_VAR ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only link.
+			return true;
+		}
+
+		return ! in_array( get_query_var( self::QUERY_VAR ), array( '', null ), true );
 	}
 
 	/**

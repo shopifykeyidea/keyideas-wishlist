@@ -47,7 +47,7 @@ class Blocks {
 
 			wp_register_script( self::EDITOR_HANDLE, KIWL_PLUGIN_URL . 'build/blocks/index.js', $asset['dependencies'], $asset['version'], true );
 			wp_set_script_translations( self::EDITOR_HANDLE, 'keyideas-wishlist' );
-			wp_add_inline_script( self::EDITOR_HANDLE, 'window.kiwlBlocks = ' . wp_json_encode( self::get_editor_data() ) . ';', 'before' );
+			wp_add_inline_script( self::EDITOR_HANDLE, 'window.kiwlBlocks = ' . wp_json_encode( self::get_editor_data(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 		}
 
 		register_block_type( KIWL_PLUGIN_PATH . 'blocks/button', array( 'render_callback' => array( self::class, 'render_button' ) ) );
@@ -101,10 +101,16 @@ class Blocks {
 		// The main product of a product page follows the chosen variation.
 		$is_main = is_product() && (int) get_queried_object_id() === $product->get_id();
 
+		$html    = Button::get_html( $product, array( 'context' => $is_main ? 'single' : 'block' ) );
+
+		if ( '' === $html ) {
+			return '';
+		}
+
 		return sprintf(
 			'<div %s>%s</div>',
 			get_block_wrapper_attributes( array( 'class' => 'kiwl-block-button' ) ),
-			Button::get_html( $product, array( 'context' => $is_main ? 'single' : 'block' ) )
+			$html
 		);
 	}
 

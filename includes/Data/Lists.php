@@ -9,6 +9,7 @@ namespace KeyideasWishlist\Data;
 
 use KeyideasWishlist\Core\Installer;
 use KeyideasWishlist\Core\Settings;
+use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,8 +20,9 @@ defined( 'ABSPATH' ) || exit;
  * Reads and writes rows in {prefix}kiwl_lists.
  *
  * A list belongs to a user (user_id > 0) or to a guest (user_id 0 + guest_token).
- * The free plugin uses one default list per owner; name and is_default leave
- * room for multiple lists later. Dates are stored in UTC.
+ * The free plugin uses one default list per owner, enforced by the unique
+ * default_key; name and is_default leave room for multiple lists later.
+ * Dates are stored in UTC.
  */
 class Lists {
 
@@ -86,11 +88,12 @@ class Lists {
 	}
 
 	/**
-	 * Create a default list for a user or a guest.
+	 * Create a default list for a user or a guest. When a parallel request
+	 * created it first, the existing list is returned.
 	 *
 	 * @param int    $user_id     User ID, or 0 for a guest.
 	 * @param string $guest_token Guest token when $user_id is 0.
-	 * @return int New list ID, or 0 on failure.
+	 * @return int List ID, or 0 on failure.
 	 */
 	public static function create( $user_id, $guest_token = '' ) {
 		global $wpdb;
@@ -100,18 +103,38 @@ class Lists {
 			return 0;
 		}
 
-		$inserted = $wpdb->insert(
-			Installer::lists_table(),
-			array(
-				'user_id'     => $user_id,
-				'guest_token' => $user_id ? '' : $guest_token,
-				'share_key'   => self::generate_share_key(),
-				'name'        => '',
-				'is_default'  => 1,
-				'created_at'  => gmdate( 'Y-m-d H:i:s' ),
-			),
-			array( '%d', '%s', '%s', '%s', '%d', '%s' )
-		);
+		$guest_token = $user_id ? '' : $guest_token;
+		$default_key = self::get_default_key( $user_id, $guest_token );
+		$inserted    = false;
+
+		for ( $attempt = 0; $attempt < 2 && ! $inserted; $attempt++ ) {
+			// The unique default_key lets only one of several parallel requests insert.
+			$suppress = $wpdb->suppress_errors( true );
+			$inserted = $wpdb->insert(
+				Installer::lists_table(),
+				array(
+					'user_id'     => $user_id,
+					'guest_token' => $guest_token,
+					'share_key'   => self::generate_share_key(),
+					'name'        => '',
+					'is_default'  => 1,
+					'default_key' => $default_key,
+					'created_at'  => gmdate( 'Y-m-d H:i:s' ),
+				),
+				array( '%d', '%s', '%s', '%s', '%d', '%s', '%s' )
+			);
+			$wpdb->suppress_errors( $suppress );
+
+			if ( ! $inserted ) {
+				$existing = $user_id ? self::get_default_for_user( $user_id ) : self::get_default_for_guest( $guest_token );
+
+				if ( $existing ) {
+					return (int) $existing->id;
+				}
+
+				self::release_stale_key( $default_key );
+			}
+		}
 
 		if ( ! $inserted ) {
 			return 0;
@@ -239,52 +262,78 @@ class Lists {
 	 * Move a guest list into a user's default list, then delete the guest list.
 	 *
 	 * When the user has no list yet, the guest list is handed over as is.
-	 * Products already in the user's list are skipped.
+	 * Products already in the user's list are skipped. Safe to run again
+	 * after a failure: nothing is deleted before it is in the user's list.
 	 *
 	 * @param string $guest_token Guest token.
 	 * @param int    $user_id     User ID.
-	 * @return int User list ID the items ended up in, or 0 when there was nothing to merge.
+	 * @return int|WP_Error User list ID the items ended up in, 0 when there was nothing to merge, or an error when the merge must be tried again.
 	 */
 	public static function merge_guest_into_user( $guest_token, $user_id ) {
 		global $wpdb;
 
 		$user_id = absint( $user_id );
-		$guest   = self::get_default_for_guest( $guest_token );
 
-		if ( ! $user_id || ! $guest ) {
+		if ( ! $user_id ) {
 			return 0;
 		}
 
-		$user_list = self::get_default_for_user( $user_id );
+		$error = new WP_Error( 'kiwl_merge_failed', __( 'Something went wrong. Please try again.', 'keyideas-wishlist' ) );
+		$guest = self::get_default_for_guest( $guest_token );
 
-		if ( ! $user_list ) {
-			$wpdb->update(
+		if ( ! $guest ) {
+			// A failed query also finds no list; only a clean empty result means there is none.
+			return '' !== $guest_token && '' !== $wpdb->last_error ? $error : 0;
+		}
+
+		$guest_id  = (int) $guest->id;
+		$target_id = 0;
+
+		// Two tries: a parallel request may create the user's list, or move this one, in between.
+		for ( $attempt = 0; $attempt < 2 && ! $target_id; $attempt++ ) {
+			$user_list = self::get_default_for_user( $user_id );
+
+			if ( ! $user_list && '' !== $wpdb->last_error ) {
+				return $error;
+			}
+
+			if ( $user_list ) {
+				// A parallel request may have handed this very list over already.
+				if ( (int) $user_list->id !== $guest_id && ! self::move_list_items( $guest_id, (int) $user_list->id ) ) {
+					return $error;
+				}
+
+				$target_id = (int) $user_list->id;
+				break;
+			}
+
+			$suppress = $wpdb->suppress_errors( true );
+			$updated  = $wpdb->update(
 				Installer::lists_table(),
 				array(
 					'user_id'     => $user_id,
 					'guest_token' => '',
+					'default_key' => self::get_default_key( $user_id ),
 				),
-				array( 'id' => (int) $guest->id ),
-				array( '%d', '%s' ),
-				array( '%d' )
+				array(
+					'id'          => $guest_id,
+					'user_id'     => 0,
+					'guest_token' => $guest_token,
+				),
+				array( '%d', '%s', '%s' ),
+				array( '%d', '%d', '%s' )
 			);
-			$target_id = (int) $guest->id;
-		} else {
-			$target_id = (int) $user_list->id;
+			$wpdb->suppress_errors( $suppress );
 
-			// INSERT IGNORE skips rows that hit the list_product unique key.
-			$wpdb->query(
-				$wpdb->prepare(
-					'INSERT IGNORE INTO %i (list_id, product_id, variation_id, variation_json, price_at_add, note, quantity, added_at)
-					SELECT %d, product_id, variation_id, variation_json, price_at_add, note, quantity, added_at FROM %i WHERE list_id = %d',
-					Installer::items_table(),
-					$target_id,
-					Installer::items_table(),
-					(int) $guest->id
-				)
-			);
+			if ( $updated ) {
+				$target_id = $guest_id;
+			} elseif ( false === $updated ) {
+				self::release_stale_key( self::get_default_key( $user_id ) );
+			}
+		}
 
-			self::delete( (int) $guest->id );
+		if ( ! $target_id ) {
+			return $error;
 		}
 
 		/**
@@ -294,9 +343,149 @@ class Lists {
 		 * @param int $user_id       User ID.
 		 * @param int $guest_list_id Former guest list ID.
 		 */
-		do_action( 'kiwl_guest_list_merged', $target_id, $user_id, (int) $guest->id );
+		do_action( 'kiwl_guest_list_merged', $target_id, $user_id, $guest_id );
 
 		return $target_id;
+	}
+
+	/**
+	 * Give every default list its default_key and merge duplicate default
+	 * lists of the same owner. Run on install and upgrade; safe to run again.
+	 *
+	 * @return bool False when a query failed and it must run again.
+	 */
+	public static function repair_defaults() {
+		global $wpdb;
+
+		$table = Installer::lists_table();
+
+		// A list that is no longer the default must not block a new one.
+		$ok = false !== $wpdb->query( $wpdb->prepare( 'UPDATE %i SET default_key = NULL WHERE is_default = 0 AND default_key IS NOT NULL', $table ) );
+
+		// The oldest list of an owner gets the key, as the storefront shows that one.
+		// IGNORE leaves its duplicates without a key.
+		$ok = false !== $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE IGNORE %i SET default_key = IF( user_id > 0, CONCAT( 'u:', user_id ), CONCAT( 'g:', guest_token ) )
+				WHERE is_default = 1 AND default_key IS NULL AND ( user_id > 0 OR guest_token <> '' ) ORDER BY id ASC",
+				$table
+			)
+		) && $ok;
+
+		$last_id = 0;
+
+		do {
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT d.id, k.id AS keep_id FROM %i AS d
+					INNER JOIN %i AS k ON k.default_key = IF( d.user_id > 0, CONCAT( 'u:', d.user_id ), CONCAT( 'g:', d.guest_token ) )
+					WHERE d.is_default = 1 AND d.default_key IS NULL AND d.list_type = 'wishlist' AND d.id > %d AND k.id <> d.id
+					ORDER BY d.id ASC LIMIT 200",
+					$table,
+					$table,
+					$last_id
+				)
+			);
+
+			if ( '' !== $wpdb->last_error ) {
+				return false;
+			}
+
+			foreach ( $rows as $row ) {
+				$last_id = (int) $row->id;
+				$ok      = self::move_list_items( $last_id, (int) $row->keep_id ) && $ok;
+			}
+		} while ( 200 === count( $rows ) );
+
+		return $ok;
+	}
+
+	/**
+	 * Move the items of one list into another, then delete the emptied list.
+	 *
+	 * Products the target already holds stay as they are there. Each step can
+	 * run again, and the source list is deleted only once it holds nothing.
+	 *
+	 * @param int $from_id List to empty and delete.
+	 * @param int $to_id   List that keeps the items.
+	 * @return bool False when a query failed; what was not moved is still in the source list.
+	 */
+	private static function move_list_items( $from_id, $to_id ) {
+		global $wpdb;
+
+		if ( $from_id === $to_id ) {
+			return false;
+		}
+
+		$items = Installer::items_table();
+
+		// IGNORE leaves rows behind that hit the list_product unique key.
+		if ( false === $wpdb->query( $wpdb->prepare( 'UPDATE IGNORE %i SET list_id = %d WHERE list_id = %d', $items, $to_id, $from_id ) ) ) {
+			return false;
+		}
+
+		// Drop only rows whose product is really in the target list.
+		$dropped = $wpdb->query(
+			$wpdb->prepare(
+				'DELETE f FROM %i AS f INNER JOIN %i AS t ON t.product_id = f.product_id AND t.variation_id = f.variation_id
+				WHERE f.list_id = %d AND t.list_id = %d',
+				$items,
+				$items,
+				$from_id,
+				$to_id
+			)
+		);
+
+		if ( false === $dropped ) {
+			return false;
+		}
+
+		$deleted = $wpdb->query(
+			$wpdb->prepare(
+				'DELETE FROM %i WHERE id = %d AND NOT EXISTS ( SELECT 1 FROM %i AS i WHERE i.list_id = %d )',
+				Installer::lists_table(),
+				$from_id,
+				$items,
+				$from_id
+			)
+		);
+
+		if ( false === $deleted ) {
+			return false;
+		}
+
+		if ( ! $deleted ) {
+			// Fine when a parallel request deleted the list; not when it still holds items.
+			return ! self::get( $from_id ) && '' === $wpdb->last_error;
+		}
+
+		/** This action is documented in includes/Data/Lists.php */
+		do_action( 'kiwl_list_deleted', $from_id );
+
+		return true;
+	}
+
+	/**
+	 * Value of the unique default_key column: one default list per owner.
+	 *
+	 * @param int    $user_id     User ID, or 0 for a guest.
+	 * @param string $guest_token Guest token when $user_id is 0.
+	 * @return string
+	 */
+	public static function get_default_key( $user_id, $guest_token = '' ) {
+		return $user_id ? 'u:' . $user_id : 'g:' . $guest_token;
+	}
+
+	/**
+	 * Free the key of a list that is no longer a default list.
+	 *
+	 * @param string $default_key Default key.
+	 * @return void
+	 */
+	private static function release_stale_key( $default_key ) {
+		global $wpdb;
+
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET default_key = NULL WHERE default_key = %s AND is_default = 0', Installer::lists_table(), $default_key ) );
 	}
 
 	/**

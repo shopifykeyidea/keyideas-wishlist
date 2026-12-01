@@ -14,9 +14,10 @@ use KeyideasWishlist\Rest\AdminRoutes;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the storefront assets and loads them only where a button, list or counter shows.
+ * Registers and loads the storefront assets.
  *
- * The style loads in the head on shop, product and wishlist pages. Anywhere
+ * They load in the head on WooCommerce shop, category, tag and product pages and
+ * on the wishlist page, whether or not a button shows there. Anywhere
  * else (a shortcode or block on another page) Button::get_html() enqueues
  * both late, and WordPress prints them in the footer.
  */
@@ -63,7 +64,7 @@ class Assets {
 			)
 		);
 
-		wp_add_inline_script( self::HANDLE, 'window.kiwlSettings = ' . wp_json_encode( self::get_script_settings() ) . ';', 'before' );
+		wp_add_inline_script( self::HANDLE, 'window.kiwlSettings = ' . wp_json_encode( self::get_script_settings(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 
 		if ( file_exists( KIWL_PLUGIN_PATH . 'build/frontend/index.css' ) ) {
 			wp_register_style( self::HANDLE, KIWL_PLUGIN_URL . 'build/frontend/index.css', array(), $asset['version'] );

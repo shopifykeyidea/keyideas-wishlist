@@ -12,6 +12,7 @@ use KeyideasWishlist\Data\Items;
 use KeyideasWishlist\Data\Lists;
 use KeyideasWishlist\Data\Share;
 use KeyideasWishlist\Data\Stats;
+use KeyideasWishlist\Frontend\WishlistPage;
 use KeyideasWishlist\Frontend\WishlistTable;
 use WP_Error;
 use WP_REST_Request;
@@ -488,7 +489,7 @@ class AdminRoutes {
 	}
 
 	/**
-	 * GET /pages. Published and private pages, plus the current wishlist page whatever its status.
+	 * GET /pages. Published pages, as the storefront cannot use any other.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return \WP_REST_Response
@@ -496,7 +497,7 @@ class AdminRoutes {
 	public static function get_pages( WP_REST_Request $request ) {
 		$args = array(
 			'post_type'      => 'page',
-			'post_status'    => array( 'publish', 'private' ),
+			'post_status'    => 'publish',
 			'posts_per_page' => 100,
 			'orderby'        => 'title',
 			'order'          => 'ASC',
@@ -512,9 +513,8 @@ class AdminRoutes {
 		$current = absint( Settings::get( 'wishlist_page_id' ) );
 
 		if ( $current && ! in_array( $current, wp_list_pluck( $posts, 'ID' ), true ) ) {
-			$current_post = get_post( $current );
-			if ( $current_post && 'page' === $current_post->post_type && 'trash' !== $current_post->post_status ) {
-				array_unshift( $posts, $current_post );
+			if ( WishlistPage::is_usable( $current ) ) {
+				array_unshift( $posts, get_post( $current ) );
 			}
 		}
 
@@ -584,7 +584,7 @@ class AdminRoutes {
 	}
 
 	/**
-	 * Check wishlist_page_id: 0, or an existing page that is not trashed.
+	 * Check wishlist_page_id: 0, or a published page.
 	 *
 	 * @param mixed           $value   Value.
 	 * @param WP_REST_Request $request Request.
@@ -602,9 +602,8 @@ class AdminRoutes {
 			return true;
 		}
 
-		$post = get_post( $page_id );
-		if ( ! $post || 'page' !== $post->post_type || 'trash' === $post->post_status ) {
-			return new WP_Error( 'rest_invalid_param', __( 'Choose an existing page.', 'keyideas-wishlist' ), array( 'status' => 400 ) );
+		if ( ! WishlistPage::is_usable( $page_id ) ) {
+			return new WP_Error( 'rest_invalid_param', __( 'Choose a published page.', 'keyideas-wishlist' ), array( 'status' => 400 ) );
 		}
 
 		return true;

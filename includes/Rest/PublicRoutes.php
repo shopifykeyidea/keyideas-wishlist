@@ -45,6 +45,12 @@ class PublicRoutes {
 	const RATE_LIMIT = 30;
 
 	/**
+	 * Writes allowed per IP address per window, for all its guests together.
+	 * Higher than RATE_LIMIT, as guests may share an address. Filter: kiwl_rate_limit_ip.
+	 */
+	const RATE_LIMIT_IP = 120;
+
+	/**
 	 * Rate limit window in seconds.
 	 */
 	const RATE_WINDOW = MINUTE_IN_SECONDS;
@@ -110,6 +116,7 @@ class PublicRoutes {
 							'description'          => __( 'Chosen variation attributes, e.g. {"attribute_pa_size":"large"}.', 'keyideas-wishlist' ),
 							'type'                 => 'object',
 							'default'              => array(),
+							'maxProperties'        => 50,
 							'additionalProperties' => array(
 								'type'      => 'string',
 								'maxLength' => 200,
@@ -183,6 +190,19 @@ class PublicRoutes {
 			return $limited;
 		}
 
+		// Check the product first, so an invalid one never creates a list.
+		$resolved = Items::resolve_product( $request['product_id'], $request['variation_id'] );
+		if ( is_wp_error( $resolved ) ) {
+			$resolved->add_data( array( 'status' => 400 ) );
+			return $resolved;
+		}
+
+		$attributes = Items::validate_attributes( $resolved[2], (array) $request['attributes'] );
+		if ( is_wp_error( $attributes ) ) {
+			$attributes->add_data( array( 'status' => 400 ) );
+			return $attributes;
+		}
+
 		$list_id = self::get_request_list_id( $request, true );
 		if ( is_wp_error( $list_id ) ) {
 			return $list_id;
@@ -191,7 +211,7 @@ class PublicRoutes {
 			return new WP_Error( 'kiwl_no_list', __( 'The wishlist could not be created. Please reload the page and try again.', 'keyideas-wishlist' ), array( 'status' => 500 ) );
 		}
 
-		$item_id = Items::add( $list_id, $request['product_id'], $request['variation_id'], (array) $request['attributes'] );
+		$item_id = Items::add( $list_id, $request['product_id'], $request['variation_id'], $attributes );
 		if ( is_wp_error( $item_id ) ) {
 			$item_id->add_data( array( 'status' => 400 ) );
 			return $item_id;
@@ -290,7 +310,7 @@ class PublicRoutes {
 	 * @param int   $variation_id Variation ID, 0 for none.
 	 * @param array $saved        Attributes saved with the item.
 	 * @param array $cart_item_data Extra cart item data, e.g. which gift list the product is for.
-	 * @return string|WP_Error Cart item key, or an error: kiwl_not_purchasable,
+	 * @return string|WP_Error Cart item key, or an error: kiwl_not_purchasable, kiwl_password_required,
 	 *                         kiwl_choose_options (with product_url), kiwl_no_cart or kiwl_cart_error.
 	 */
 	public static function add_product_to_cart( $product_id, $variation_id, $saved = array(), $cart_item_data = array() ) {
@@ -298,6 +318,11 @@ class PublicRoutes {
 
 		if ( ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
 			return new WP_Error( 'kiwl_not_purchasable', __( 'This product cannot be bought right now.', 'keyideas-wishlist' ), array( 'status' => 400 ) );
+		}
+
+		// A variation is protected by its parent's password.
+		if ( post_password_required( $product->get_parent_id() ? $product->get_parent_id() : $product->get_id() ) ) {
+			return new WP_Error( 'kiwl_password_required', __( 'This product is password protected. Enter its password first.', 'keyideas-wishlist' ), array( 'status' => 403 ) );
 		}
 
 		$attributes = array();
@@ -398,6 +423,8 @@ class PublicRoutes {
 				$response->header( $name, $value );
 			}
 		}
+
+		$response->header( 'Cache-Control', 'no-cache, must-revalidate, max-age=0, no-store, private' );
 
 		return $response;
 	}
@@ -505,7 +532,9 @@ class PublicRoutes {
 	/**
 	 * Allow RATE_LIMIT writes per visitor per RATE_WINDOW.
 	 *
-	 * The visitor is the user, the guest cookie, or else the IP address (hashed).
+	 * The visitor is the user, the guest whose cookie belongs to a saved list, or
+	 * else the IP address (hashed). Anyone can make up a cookie, so one without a
+	 * list does not count, and guests also share a limit per IP address.
 	 *
 	 * @return true|WP_Error
 	 */
@@ -524,14 +553,63 @@ class PublicRoutes {
 		$user_id = get_current_user_id();
 
 		if ( $user_id ) {
-			$visitor = 'u' . $user_id;
-		} elseif ( '' !== GuestToken::get() ) {
-			$visitor = 'g' . GuestToken::get();
-		} else {
-			$ip      = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-			$visitor = 'i' . $ip;
+			return self::count_write( 'u' . $user_id, $limit );
 		}
 
+		$ip = self::get_ip_network();
+
+		/**
+		 * Filters how many wishlist writes all guests of one IP address may make per minute. 0 turns this limit off.
+		 *
+		 * Raise it when the site sits behind a proxy that hides the visitor's address.
+		 *
+		 * @param int $limit Writes per minute. Default 120.
+		 */
+		$ip_limit = (int) apply_filters( 'kiwl_rate_limit_ip', self::RATE_LIMIT_IP );
+
+		if ( $ip_limit > 0 ) {
+			$allowed = self::count_write( 'a' . $ip, $ip_limit );
+
+			if ( is_wp_error( $allowed ) ) {
+				return $allowed;
+			}
+		}
+
+		$token = GuestToken::get();
+
+		return self::count_write( Lists::get_default_for_guest( $token ) ? 'g' . $token : 'i' . $ip, $limit );
+	}
+
+	/**
+	 * IP address of the request. IPv6 is cut to its /64 network, as one visitor has all of it.
+	 *
+	 * Proxy headers are not read: visitors can send any value in them.
+	 *
+	 * @return string
+	 */
+	private static function get_ip_network() {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			$packed = inet_pton( $ip );
+
+			// ::ffff:0:0/96 holds IPv4 addresses, which must stay apart.
+			if ( false !== $packed && str_repeat( "\0", 10 ) . "\xff\xff" !== substr( $packed, 0, 12 ) ) {
+				return bin2hex( substr( $packed, 0, 8 ) );
+			}
+		}
+
+		return $ip;
+	}
+
+	/**
+	 * Count one write of a visitor, unless the limit is reached.
+	 *
+	 * @param string $visitor Visitor key.
+	 * @param int    $limit   Writes per window.
+	 * @return true|WP_Error
+	 */
+	private static function count_write( $visitor, $limit ) {
 		$key    = 'kiwl_rl_' . md5( $visitor . wp_salt( 'nonce' ) );
 		$now    = time();
 		$window = get_transient( $key );

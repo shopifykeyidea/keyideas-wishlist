@@ -12,6 +12,7 @@
  * @var array<string, string>            $columns     Column key => heading.
  * @var bool                             $is_own      The visitor's own list.
  * @var bool                             $is_shared   A list opened through a share link.
+ * @var bool                             $is_unavailable The share link is wrong, or sharing is off.
  * @var bool                             $needs_login Guests are off and the visitor is not logged in.
  * @var string                           $login_url   My account page.
  * @var string                           $shop_url    Shop page.
@@ -39,6 +40,19 @@ $kiwl_button_class = trim( 'button ' . ( function_exists( 'wc_wp_theme_get_eleme
 	endif;
 	?>
 
+	<?php if ( ! empty( $is_unavailable ) ) : ?>
+		<p class="kiwl-wishlist__message">
+			<?php esc_html_e( 'This shared wishlist is not available.', 'keyideas-wishlist' ); ?>
+			<?php if ( $shop_url ) : ?>
+				<a class="<?php echo esc_attr( $kiwl_button_class ); ?>" href="<?php echo esc_url( $shop_url ); ?>"><?php esc_html_e( 'Return to shop', 'keyideas-wishlist' ); ?></a>
+			<?php endif; ?>
+		</p>
+	</div>
+		<?php
+		return;
+	endif;
+	?>
+
 	<?php if ( $is_shared ) : ?>
 		<p class="kiwl-wishlist__message"><?php esc_html_e( 'You are looking at a wishlist someone shared with you.', 'keyideas-wishlist' ); ?></p>
 	<?php endif; ?>
@@ -53,7 +67,7 @@ $kiwl_button_class = trim( 'button ' . ( function_exists( 'wc_wp_theme_get_eleme
 	do_action( 'kiwl_wishlist_before_table', $list_id, $is_own );
 	?>
 
-	<table class="kiwl-table shop_table shop_table_responsive"<?php echo $rows ? '' : ' hidden'; ?>>
+	<table class="kiwl-table shop_table shop_table_responsive"<?php echo esc_attr( $rows ? '' : ' hidden' ); ?>>
 		<thead>
 			<tr>
 				<?php foreach ( $columns as $kiwl_key => $kiwl_heading ) : ?>
@@ -151,7 +165,7 @@ $kiwl_button_class = trim( 'button ' . ( function_exists( 'wc_wp_theme_get_eleme
 	do_action( 'kiwl_wishlist_after_table', $list_id, $is_own );
 	?>
 
-	<div class="kiwl-wishlist__empty"<?php echo $rows ? ' hidden' : ''; ?>>
+	<div class="kiwl-wishlist__empty"<?php echo esc_attr( $rows ? ' hidden' : '' ); ?>>
 		<p>
 			<?php
 			if ( $is_shared ) {
@@ -167,19 +181,19 @@ $kiwl_button_class = trim( 'button ' . ( function_exists( 'wc_wp_theme_get_eleme
 	</div>
 
 	<?php if ( $share_url && $share_links ) : ?>
-		<div class="kiwl-share"<?php echo $rows ? '' : ' hidden'; ?>>
+		<div class="kiwl-share"<?php echo esc_attr( $rows ? '' : ' hidden' ); ?>>
 			<?php if ( '' !== $share_text ) : ?>
 				<span class="kiwl-share__label" id="kiwl-share-label"><?php echo esc_html( $share_text ); ?></span>
 			<?php endif; ?>
-			<ul class="kiwl-share__links" <?php echo '' !== $share_text ? 'aria-labelledby="kiwl-share-label"' : 'aria-label="' . esc_attr__( 'Share your wishlist', 'keyideas-wishlist' ) . '"'; ?>>
+			<ul class="kiwl-share__links" <?php echo esc_attr( '' !== $share_text ? 'aria-labelledby' : 'aria-label' ); ?>="<?php echo esc_attr( '' !== $share_text ? 'kiwl-share-label' : __( 'Share your wishlist', 'keyideas-wishlist' ) ); ?>">
 				<?php foreach ( $share_links as $kiwl_network => $kiwl_link ) : ?>
-					<li class="kiwl-share__item is-<?php echo esc_attr( $kiwl_network ); ?>"<?php echo 'native-share' === $kiwl_link['action'] ? ' hidden' : ''; ?>>
+					<li class="kiwl-share__item is-<?php echo esc_attr( $kiwl_network ); ?>"<?php echo esc_attr( 'native-share' === $kiwl_link['action'] ? ' hidden' : '' ); ?>>
 						<?php if ( '' !== $kiwl_link['action'] ) : ?>
 							<button type="button" class="kiwl-share__link is-<?php echo esc_attr( $kiwl_network ); ?>" data-kiwl-action="<?php echo esc_attr( $kiwl_link['action'] ); ?>" data-url="<?php echo esc_url( $kiwl_link['url'] ); ?>" aria-label="<?php echo esc_attr( $kiwl_link['label'] ); ?>" title="<?php echo esc_attr( $kiwl_link['label'] ); ?>">
 								<?php echo wp_kses_post( \KeyideasWishlist\Frontend\ShareLinks::icon( $kiwl_link['icon'] ) ); ?>
 							</button>
 						<?php else : ?>
-							<a class="kiwl-share__link is-<?php echo esc_attr( $kiwl_network ); ?>" href="<?php echo esc_url( $kiwl_link['url'], array( 'https', 'mailto' ) ); ?>"<?php echo 0 === strpos( $kiwl_link['url'], 'mailto:' ) ? '' : ' target="_blank" rel="noopener noreferrer"'; ?> aria-label="<?php echo esc_attr( $kiwl_link['label'] ); ?>" title="<?php echo esc_attr( $kiwl_link['label'] ); ?>">
+							<a class="kiwl-share__link is-<?php echo esc_attr( $kiwl_network ); ?>" href="<?php echo esc_url( $kiwl_link['url'], array( 'https', 'mailto' ) ); ?>" target="<?php echo esc_attr( 0 === strpos( $kiwl_link['url'], 'mailto:' ) ? '_self' : '_blank' ); ?>" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $kiwl_link['label'] ); ?>" title="<?php echo esc_attr( $kiwl_link['label'] ); ?>">
 								<?php echo wp_kses_post( \KeyideasWishlist\Frontend\ShareLinks::icon( $kiwl_link['icon'] ) ); ?>
 							</a>
 						<?php endif; ?>

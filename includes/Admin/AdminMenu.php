@@ -207,7 +207,8 @@ class AdminMenu {
 					 * @param array $links Each: name, title, icon (Dashicon), url.
 					 */
 					'headerLinks'   => array_values( (array) apply_filters( 'kiwl_admin_header_links', array() ) ),
-				)
+				),
+				JSON_HEX_TAG | JSON_HEX_AMP
 			) . ';',
 			'before'
 		);

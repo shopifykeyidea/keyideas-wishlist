@@ -47,13 +47,17 @@ class Items {
 
 		list( $product_id, $variation_id, $product ) = $resolved;
 
+		$attributes = self::validate_attributes( $product, $attributes );
+		if ( is_wp_error( $attributes ) ) {
+			return $attributes;
+		}
+
 		$existing = self::find( $list_id, $product_id, $variation_id );
 		if ( $existing ) {
 			return $existing;
 		}
 
-		$attributes = $variation_id ? self::sanitize_attributes( $attributes ) : array();
-		$price      = $product->get_price();
+		$price = $product->get_price();
 
 		$data    = array(
 			'list_id'        => $list_id,
@@ -250,7 +254,7 @@ class Items {
 	 * @param int $variation_id Variation ID, 0 for none.
 	 * @return array{0:int,1:int,2:\WC_Product}|WP_Error Parent ID, variation ID, product to price.
 	 */
-	private static function resolve_product( $product_id, $variation_id ) {
+	public static function resolve_product( $product_id, $variation_id ) {
 		$invalid = new WP_Error( 'kiwl_invalid_product', __( 'This product cannot be added to the wishlist.', 'keyideas-wishlist' ) );
 		$product = wc_get_product( absint( $product_id ) );
 
@@ -271,6 +275,11 @@ class Items {
 			return $invalid;
 		}
 
+		// A variation is protected by its parent's password.
+		if ( post_password_required( $product->get_id() ) ) {
+			return new WP_Error( 'kiwl_password_required', __( 'This product is password protected. Enter its password first.', 'keyideas-wishlist' ) );
+		}
+
 		$variation_id = absint( $variation_id );
 
 		if ( ! $variation_id ) {
@@ -279,7 +288,7 @@ class Items {
 
 		$variation = wc_get_product( $variation_id );
 
-		if ( ! $variation || ! $variation->is_type( 'variation' ) || $variation->get_parent_id() !== $product->get_id() ) {
+		if ( ! $variation || ! $variation->is_type( 'variation' ) || $variation->get_parent_id() !== $product->get_id() || 'publish' !== $variation->get_status() ) {
 			return $invalid;
 		}
 
@@ -287,30 +296,60 @@ class Items {
 	}
 
 	/**
-	 * Clean chosen variation attributes. Keys get the attribute_ prefix.
+	 * Validate the submitted choices against the variation and its parent.
 	 *
-	 * @param mixed $attributes Raw attributes.
-	 * @return array<string,string>
+	 * An omitted choice is allowed when saving a wishlist item. WooCommerce
+	 * requires any remaining choices when the item is added to the cart.
+	 *
+	 * @param \WC_Product          $product    Resolved product or variation.
+	 * @param array<string,string> $attributes Choices submitted by the shopper.
+	 * @return array<string,string>|WP_Error Canonical choices, or an invalid-input error.
 	 */
-	private static function sanitize_attributes( $attributes ) {
-		$clean = array();
-
-		if ( ! is_array( $attributes ) ) {
-			return $clean;
+	public static function validate_attributes( $product, array $attributes ) {
+		if ( ! $attributes || ! $product->is_type( 'variation' ) ) {
+			return array();
 		}
 
-		foreach ( $attributes as $key => $value ) {
-			$key = sanitize_title( (string) $key );
+		$invalid = new WP_Error( 'kiwl_invalid_attributes', __( 'The selected product options are invalid.', 'keyideas-wishlist' ) );
+		$parent  = wc_get_product( $product->get_parent_id() );
+		$fixed   = $product->get_variation_attributes();
 
-			if ( '' === $key || ! is_scalar( $value ) ) {
+		if ( ! $parent || count( $attributes ) > count( $fixed ) ) {
+			return $invalid;
+		}
+
+		$options = $parent->get_attributes();
+		$clean   = array();
+
+		foreach ( $attributes as $key => $value ) {
+			if ( ! is_string( $key ) || ! is_string( $value ) || ! array_key_exists( $key, $fixed ) ) {
+				return $invalid;
+			}
+
+			$attribute = $options[ substr( $key, strlen( 'attribute_' ) ) ] ?? null;
+			if ( ! $attribute instanceof \WC_Product_Attribute || ! $attribute->get_variation() ) {
+				return $invalid;
+			}
+
+			$value = $attribute->is_taxonomy() ? sanitize_title( $value ) : sanitize_text_field( $value );
+			if ( '' === $value && '' === $fixed[ $key ] ) {
 				continue;
 			}
 
-			if ( 0 !== strpos( $key, 'attribute_' ) ) {
-				$key = 'attribute_' . $key;
+			if ( '' !== $fixed[ $key ] ) {
+				if ( $value !== $fixed[ $key ] ) {
+					return $invalid;
+				}
+			} elseif ( $attribute->is_taxonomy() ) {
+				$term = get_term_by( 'slug', $value, $attribute->get_name() );
+				if ( ! $term || ! in_array( (int) $term->term_id, array_map( 'intval', $attribute->get_options() ), true ) ) {
+					return $invalid;
+				}
+			} elseif ( ! in_array( $value, $attribute->get_options(), true ) ) {
+				return $invalid;
 			}
 
-			$clean[ $key ] = sanitize_text_field( (string) $value );
+			$clean[ $key ] = $value;
 		}
 
 		return $clean;

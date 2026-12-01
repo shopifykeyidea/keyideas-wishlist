@@ -33,15 +33,18 @@ function kiwl_uninstall_site() {
 	);
 
 	foreach ( $tables as $table ) {
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Dropping our own tables on uninstall.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Dropping our own tables on uninstall.
 		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $table ) );
 	}
 
 	// Move the wishlist page to the trash, so an admin can still restore it.
 	$page_id = isset( $settings['wishlist_page_id'] ) ? absint( $settings['wishlist_page_id'] ) : 0;
-	if ( $page_id && 'page' === get_post_type( $page_id ) ) {
+	if ( $page_id && 'page' === get_post_type( $page_id ) && get_post_meta( $page_id, '_kiwl_created_page', true ) ) {
 		wp_trash_post( $page_id );
 	}
+
+	wp_clear_scheduled_hook( 'kiwl_cleanup_guest_lists' );
+	delete_transient( 'kiwl_upgrade_retry' );
 
 	delete_option( 'kiwl_settings' );
 	delete_option( 'kiwl_version' );
@@ -68,10 +71,11 @@ function kiwl_uninstall_site() {
 	// Wishlist email choice of each customer.
 	delete_metadata( 'user', 0, 'kiwl_email_pref', '', true );
 
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Removing our own transients on uninstall.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Removing our own transients on uninstall.
 	$wpdb->query(
 		$wpdb->prepare(
-			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s',
+			$wpdb->options,
 			$wpdb->esc_like( '_transient_kiwl_' ) . '%',
 			$wpdb->esc_like( '_transient_timeout_kiwl_' ) . '%'
 		)
