@@ -64,6 +64,130 @@ class AdminMenu {
 	}
 
 	/**
+	 * Support page linked from the admin header and the Help tab.
+	 *
+	 * @return string
+	 */
+	public static function get_support_url() {
+		/**
+		 * Filters the support URL of the admin header and the Help tab.
+		 *
+		 * @param string $url Support URL.
+		 */
+		return (string) apply_filters( 'kiwl_support_url', 'https://www.keyideasinfotech.com/contact-us/' );
+	}
+
+	/**
+	 * Extra links and the plan badge of the admin header.
+	 *
+	 * @return array{links: array<int, array{name: string, title: string, url: string}>, plan: array{name: string, url: string}|null}
+	 */
+	public static function get_header_extras() {
+		$links = array();
+
+		/**
+		 * Filters extra external links in the admin header, after Support. They open in a new tab.
+		 *
+		 * @param array $links Each: name, title, url.
+		 */
+		foreach ( (array) apply_filters( 'kiwl_admin_header_external_links', array() ) as $link ) {
+			if ( is_array( $link ) && ! empty( $link['title'] ) && ! empty( $link['url'] ) ) {
+				$links[] = array(
+					'name'  => isset( $link['name'] ) ? sanitize_key( $link['name'] ) : '',
+					'title' => (string) $link['title'],
+					'url'   => esc_url_raw( $link['url'] ),
+				);
+			}
+		}
+
+		/**
+		 * Filters the plan badge at the end of the admin header links. Null hides it.
+		 *
+		 * @param array|null $plan Keys: name, url (empty url = no link).
+		 */
+		$plan = apply_filters( 'kiwl_admin_header_plan', null );
+
+		if ( is_array( $plan ) && ! empty( $plan['name'] ) ) {
+			$plan = array(
+				'name' => (string) $plan['name'],
+				'url'  => empty( $plan['url'] ) ? '' : esc_url_raw( $plan['url'] ),
+			);
+		} else {
+			$plan = null;
+		}
+
+		return array(
+			'links' => $links,
+			'plan'  => $plan,
+		);
+	}
+
+	/**
+	 * Admin header links as HTML, for pages rendered in PHP. Same markup as the React header.
+	 *
+	 * @return string
+	 */
+	public static function get_header_links_html() {
+		$extras   = self::get_header_extras();
+		$external = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>';
+		$links    = array_merge(
+			array(
+				array(
+					'title' => __( 'Support', 'keyideas-wishlist' ),
+					'url'   => self::get_support_url(),
+				),
+			),
+			$extras['links']
+		);
+		$html     = '<div class="kiwl-header__links">';
+
+		foreach ( $links as $link ) {
+			$html .= sprintf(
+				'<a class="kiwl-header__link" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s%3$s<span class="screen-reader-text">%4$s</span></a>',
+				esc_url( $link['url'] ),
+				esc_html( $link['title'] ),
+				$external,
+				esc_html__( '(opens in a new tab)', 'keyideas-wishlist' )
+			);
+		}
+
+		if ( $extras['plan'] ) {
+			$badge = '<span class="kiwl-header__plan-dot" aria-hidden="true"></span>' . esc_html( $extras['plan']['name'] );
+			$html .= '' !== $extras['plan']['url']
+				? sprintf( '<a class="kiwl-header__plan" href="%1$s">%2$s</a>', esc_url( $extras['plan']['url'] ), $badge )
+				: '<span class="kiwl-header__plan">' . $badge . '</span>';
+		}
+
+		return $html . '</div>';
+	}
+
+	/**
+	 * URL of the brand icon shown in the admin header.
+	 *
+	 * @return string
+	 */
+	public static function get_logo_url() {
+		return KIWL_PLUGIN_URL . 'assets/images/wishlist-icon.png';
+	}
+
+	/**
+	 * Menu icon: the wishlist icon as an SVG data URI, so WordPress colours it like the other menu icons.
+	 *
+	 * @return string
+	 */
+	private static function get_menu_icon() {
+		$file = KIWL_PLUGIN_PATH . 'assets/images/wishlist-icon.svg';
+		$svg  = file_exists( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file of this plugin.
+
+		if ( ! $svg ) {
+			return 'dashicons-heart';
+		}
+
+		// WordPress recolours only base64 SVG menu icons.
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Data URI for the menu icon, as add_menu_page() documents.
+	}
+
+	/**
 	 * Add the top-level menu.
 	 *
 	 * @return void
@@ -75,7 +199,7 @@ class AdminMenu {
 			'manage_woocommerce',
 			self::SLUG,
 			array( self::class, 'render' ),
-			'dashicons-heart',
+			self::get_menu_icon(),
 			58.5 // After the WooCommerce block (WooCommerce 55.5 … Marketing 58), before Appearance (60).
 		);
 
@@ -195,6 +319,9 @@ class AdminMenu {
 			'window.kiwlSettings = ' . wp_json_encode(
 				array(
 					'version'       => KIWL_VERSION,
+					'logoUrl'       => self::get_logo_url(),
+					'supportUrl'    => self::get_support_url(),
+					'headerExtras'  => self::get_header_extras(),
 					'restNamespace' => AdminRoutes::REST_NAMESPACE,
 					'adminUrl'      => self::get_url(),
 					'icons'         => Icons::get_for_js(),

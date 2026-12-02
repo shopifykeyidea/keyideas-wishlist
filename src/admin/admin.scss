@@ -66,6 +66,14 @@ $header-border: #d4d4d4;
 	background: #fff;
 	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 	color: #e2264d;
+	overflow: hidden;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
 }
 
 .kiwl-header__title {
@@ -140,6 +148,38 @@ $header-border: #d4d4d4;
 		outline: 2px solid #fff;
 		outline-offset: 2px;
 	}
+}
+
+.kiwl-header__plan {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: #fff;
+	color: #11795a;
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+a.kiwl-header__plan:hover,
+a.kiwl-header__plan:focus {
+	color: #0b6b47;
+	box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+a.kiwl-header__plan:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.kiwl-header__plan-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #11a36b;
 }
 
 .kiwl-header__nav {

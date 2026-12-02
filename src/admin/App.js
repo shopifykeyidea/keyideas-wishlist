@@ -11,8 +11,6 @@ import Dashboard from './tabs/Dashboard';
 import Settings from './tabs/Settings';
 import Help from './tabs/Help';
 
-const SUPPORT_URL = 'https://wordpress.org/support/plugin/keyideas-wishlist/';
-
 function ExternalIcon() {
 	return (
 		<svg
@@ -90,7 +88,22 @@ function getInitialTab() {
 
 export default function App() {
 	const [ tab, setTab ] = useState( getInitialTab );
-	const { version, headerLinks = [] } = window.kiwlSettings || {};
+	const {
+		version,
+		logoUrl,
+		supportUrl,
+		headerLinks = [],
+		headerExtras = {},
+	} = window.kiwlSettings || {};
+	const externalLinks = [
+		{
+			name: 'support',
+			title: __( 'Support', 'keyideas-wishlist' ),
+			url: supportUrl,
+		},
+		...( headerExtras.links || [] ),
+	].filter( ( item ) => item.url );
+	const plan = headerExtras.plan;
 	const { Component } = TABS.find( ( item ) => item.name === tab );
 
 	const openTab = ( name ) => {
@@ -110,7 +123,11 @@ export default function App() {
 			<header className="kiwl-header">
 				<div className="kiwl-header__brand">
 					<span className="kiwl-header__logo">
-						<Icon name="heart" filled size={ 26 } />
+						{ logoUrl ? (
+							<img src={ logoUrl } alt="" />
+						) : (
+							<Icon name="heart" filled size={ 26 } />
+						) }
 					</span>
 					<div className="kiwl-header__title">
 						<div className="kiwl-header__name-row">
@@ -134,21 +151,42 @@ export default function App() {
 						</p>
 					</div>
 					<div className="kiwl-header__links">
-						<a
-							className="kiwl-header__link"
-							href={ SUPPORT_URL }
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{ __( 'Support', 'keyideas-wishlist' ) }
-							<ExternalIcon />
-							<span className="screen-reader-text">
-								{ __(
-									'(opens in a new tab)',
-									'keyideas-wishlist'
-								) }
+						{ externalLinks.map( ( item ) => (
+							<a
+								key={ item.name }
+								className="kiwl-header__link"
+								href={ item.url }
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{ item.title }
+								<ExternalIcon />
+								<span className="screen-reader-text">
+									{ __(
+										'(opens in a new tab)',
+										'keyideas-wishlist'
+									) }
+								</span>
+							</a>
+						) ) }
+						{ plan && plan.url && (
+							<a className="kiwl-header__plan" href={ plan.url }>
+								<span
+									className="kiwl-header__plan-dot"
+									aria-hidden="true"
+								/>
+								{ plan.name }
+							</a>
+						) }
+						{ plan && ! plan.url && (
+							<span className="kiwl-header__plan">
+								<span
+									className="kiwl-header__plan-dot"
+									aria-hidden="true"
+								/>
+								{ plan.name }
 							</span>
-						</a>
+						) }
 					</div>
 				</div>
 				<nav

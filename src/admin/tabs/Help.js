@@ -903,12 +903,17 @@ export default function Help() {
 			<Section
 				title={ __( 'Need help?', 'keyideas-wishlist' ) }
 				description={ __(
-					'Ask your question in the support forum.',
+					'Contact the Keyideas team with your question.',
 					'keyideas-wishlist'
 				) }
 				actions={
-					<ExternalLink href="https://wordpress.org/support/plugin/keyideas-wishlist/">
-						{ __( 'Support forum', 'keyideas-wishlist' ) }
+					<ExternalLink
+						href={
+							window.kiwlSettings?.supportUrl ||
+							'https://www.keyideasinfotech.com/contact-us/'
+						}
+					>
+						{ __( 'Contact support', 'keyideas-wishlist' ) }
 					</ExternalLink>
 				}
 			/>

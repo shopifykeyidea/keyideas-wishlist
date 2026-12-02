@@ -22,6 +22,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
+
+
+// Another edition of this plugin already runs in this request.
+if ( defined( 'KIWL_VERSION' ) ) {
+	return;
+}
+
 define( 'KIWL_VERSION', '0.1.0' );
 define( 'KIWL_PLUGIN_FILE', __FILE__ );
 define( 'KIWL_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
